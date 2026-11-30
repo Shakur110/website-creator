@@ -43,6 +43,258 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "landing-pages-vs-homepages-when-you-need-a-separate-page",
+    title: "Landing pages vs homepages: when you need a separate page",
+    excerpt:
+      "Why sending ad traffic to your homepage often wastes money, and when a focused landing page with one offer works better.",
+    category: "Websites",
+    date: "2026-12-07",
+    body: [
+      {
+        p: "You start running ads, or you hand out flyers for a seasonal offer, and you point everyone at your homepage. People arrive, look around, and leave without doing anything. You paid for those visits, and they went nowhere.",
+      },
+      {
+        p: "Often the problem is not the ad or the offer. It is the page people land on. A homepage and a landing page do different jobs, and knowing which one you need can save you a lot of wasted spend.",
+      },
+      { h2: "What a homepage is for" },
+      {
+        p: "Your homepage is the front door for everyone. It has to welcome people who found you on Google, people who heard your name from a friend, returning customers looking for your phone number and job seekers checking you out.",
+      },
+      {
+        p: "Because it serves so many visitors, a good homepage gives an overview: who you help, what you offer, why you can be trusted and how to get in touch. It links out to your services, your about page, your blog and more. That is exactly right for a general visitor.",
+      },
+      { h2: "What a landing page is for" },
+      {
+        p: "A landing page is built for one group of people arriving for one reason. Someone clicked an ad for a free roof inspection, or scanned a QR code for a January deep-clean offer. They already know what they came for. The page's only job is to help them take that next step.",
+      },
+      {
+        p: "That is why a good landing page usually has **one offer and one action**. No menu full of other pages, no blog feed, no five different buttons. Every section supports the same decision: book, call, claim the offer or fill in the form.",
+      },
+      { h2: "Signs you need a separate landing page" },
+      {
+        ul: [
+          "You are paying for ads, whether on Google, Facebook, Instagram or elsewhere.",
+          "You have a specific offer or promotion with its own terms or deadline.",
+          "You are targeting a particular type of customer or a particular town or region.",
+          "You run an event, webinar or launch that needs its own sign-up.",
+          "Your ad promises something your homepage does not mention near the top.",
+        ],
+      },
+      {
+        p: "If none of these apply, and most of your visitors come through search or word of mouth, your homepage and individual service pages are probably doing the right job. Not every business needs landing pages.",
+      },
+      { h2: "What to put on a landing page" },
+      {
+        p: "The best landing pages are simple. Here is the structure I usually start from:",
+      },
+      {
+        ol: [
+          "A headline that matches the ad or flyer word for word, so visitors know they are in the right place.",
+          "A short line explaining who the offer is for and what they get.",
+          "One clear button or form near the top, visible without scrolling on a phone.",
+          "Three or four benefits, written in plain language rather than features.",
+          "Proof: a few genuine reviews, real photos of your work or your credentials.",
+          "Answers to the two or three questions that usually stop people saying yes, such as price range, timing or area covered.",
+          "The same button or form repeated at the bottom.",
+        ],
+      },
+      {
+        p: "Keep the form short. Ask only for what you need to follow up, usually a name, a phone number or email, and perhaps one question about the job. Every extra field gives people another reason to give up.",
+      },
+      { h2: "Remove the distractions" },
+      {
+        p: "On a homepage, links to other pages are helpful. On a landing page, they are exits. I usually remove the main menu or reduce it to the logo and a phone number, and I take out anything that does not support the offer.",
+      },
+      {
+        p: "This can feel uncomfortable at first. You may want to show off everything you do. But a visitor who came for one thing is more likely to act when the page is about that one thing.",
+      },
+      { h2: "Connect it to your follow-up" },
+      {
+        p: "A landing page is only half of the job. When someone fills in the form, what happens next? Ideally the enquiry goes straight into your CRM, tagged with the campaign it came from, and the person gets an instant confirmation email or text. That way you can see which ads actually bring in customers, and no lead sits waiting in an inbox.",
+      },
+      {
+        p: "Most website platforms, including WordPress with Elementor, Wix and Shopify, can build landing pages without extra software. The key is setting each one up with its own address so you can track it separately.",
+      },
+      { h2: "A quick checklist before you launch" },
+      {
+        ul: [
+          "The headline matches the ad or campaign.",
+          "There is one main action, and it is easy to tap on a phone.",
+          "The page loads quickly on mobile data.",
+          "The form sends to the right inbox or CRM, and you have tested it.",
+          "Visitors get a confirmation after submitting.",
+          "You know how you will measure whether it worked.",
+        ],
+      },
+      { h2: "Need a page that converts?" },
+      {
+        p: "If you are running ads or a campaign and want a landing page that connects properly to your CRM and follow-up, I am happy to help. Get in touch and tell me what you are promoting, and we can work out the simplest page that will do the job.",
+      },
+    ],
+  },
+  {
+    slug: "how-to-prepare-content-and-photos-for-your-new-website",
+    title: "How to prepare content and photos for your new website",
+    excerpt:
+      "A practical guide to writing about your services, gathering real photos and collecting reviews before your new website is built.",
+    category: "Planning",
+    date: "2026-12-06",
+    body: [
+      {
+        p: "The design is agreed, the platform is chosen, and then everything stops. The website is waiting for text about your services, a few good photos and some reviews, and you are not sure where to start.",
+      },
+      {
+        p: "Content is the most common reason website projects run late. The good news is that you do not need to be a writer or a photographer. You need a clear process and a little time set aside. Here is the one I give my clients.",
+      },
+      { h2: "Start with the questions customers already ask" },
+      {
+        p: "The easiest way to write about your business is to stop thinking about writing. Instead, list the questions people ask you on the phone, by email or in person. How much does it usually cost? How long does it take? Do you cover my area? What happens on the first visit?",
+      },
+      {
+        p: "Those questions are your website content. Answer each one in a few plain sentences, as if you were talking to a customer. That is often better than anything a copywriter could invent, because it is how your real customers think.",
+      },
+      { h2: "Write one short section for each service" },
+      {
+        p: "For every service you want on the website, write a few short notes using the same pattern. It keeps things consistent and makes my job of turning it into pages much faster.",
+      },
+      {
+        ol: [
+          "What the service is, in one sentence.",
+          "Who it is for, and the problem it solves for them.",
+          "What is included, as a short list.",
+          "How the process works, from first contact to finished job.",
+          "Anything people should know before booking, such as areas covered or lead times.",
+          "What you want them to do next: call, book or request a quote.",
+        ],
+      },
+      {
+        p: "Rough notes and bullet points are fine. I would much rather receive honest, messy notes than polished text that says nothing specific. If writing feels like a chore, record yourself answering these questions on your phone and send the recording or a transcript.",
+      },
+      { h2: "Write your about section like a person" },
+      {
+        p: "Visitors want to know who they will be dealing with. Skip phrases like 'dedicated to excellence' and tell them something real: how you started, how long you have been doing this, where you are based, and what you care about when you do the work. Two or three short paragraphs is plenty.",
+      },
+      { h2: "Gather photos that show your real work" },
+      {
+        p: "Real photos build trust in a way stock images cannot. They do not need to be professional, but they do need to be clear. Modern phones are perfectly good enough if you follow a few simple rules.",
+      },
+      {
+        ul: [
+          "Shoot in daylight, or with plenty of light, and avoid harsh flash.",
+          "Hold the phone steady and keep the horizon level.",
+          "Take both landscape and portrait versions, as different parts of a website need different shapes.",
+          "Clear clutter from the background before you shoot.",
+          "Take before-and-after shots of jobs where it makes sense, from the same angle.",
+          "Include people: you, your team, and your premises or vehicle if you have them.",
+          "Only use photos of customers or their homes with their permission.",
+        ],
+      },
+      {
+        p: "Aim for a folder of 20 to 40 decent images rather than three perfect ones. It gives me room to choose the best and match them to each page. Send the original files rather than screenshots or images sent through messaging apps, which are often compressed.",
+      },
+      { h2: "Collect reviews and proof" },
+      {
+        p: "Reviews do a lot of persuading for you. Gather your best existing ones from wherever they live, such as Google, Facebook or emails from happy customers. Note the customer's first name and town if they are happy for you to use it.",
+      },
+      {
+        p: "If you have very few reviews, now is a good time to ask recent customers for one. Also gather any other proof: qualifications, memberships of trade bodies, insurance details, awards or the number of years you have been trading. Only include what is true and current.",
+      },
+      { h2: "Organise it so nothing gets lost" },
+      {
+        p: "Create one shared folder with a simple structure: a document per page, a photos folder split by service, a folder for your logo and brand files, and one document for reviews. When everything lives in one place, nothing gets lost in email threads, and launch day arrives much sooner.",
+      },
+      { h2: "Need a hand with your content?" },
+      {
+        p: "If you are planning a new website and feel stuck on the content, send me whatever you have, even if it is half-finished. I can help shape it into clear pages and show you exactly what is still missing.",
+      },
+    ],
+  },
+  {
+    slug: "email-capture-on-shopify-turning-visitors-into-subscribers",
+    title: "Email capture on Shopify: turning visitors into subscribers",
+    excerpt:
+      "How to set up pop-ups, offers and a welcome flow on Shopify so more first-time visitors join your list and come back to buy.",
+    category: "Shopify",
+    date: "2026-12-05",
+    body: [
+      {
+        p: "Most people who visit your Shopify store for the first time leave without buying. That is normal. The problem is that most of them also leave without giving you any way to reach them again, so every visitor you paid or worked hard for is gone after one look.",
+      },
+      {
+        p: "Email capture gives you a second chance. When a visitor joins your list, you can remind them about your products, answer their doubts and invite them back when they are ready to buy. Here is how I set it up for stores so it works without annoying people.",
+      },
+      { h2: "Why email still matters for online stores" },
+      {
+        p: "Social media reach goes up and down, and ads cost money every time. Your email list is different. You own it, you can contact those people whenever you choose, and they have already shown interest in what you sell. For many small stores, it becomes one of the most reliable ways to bring people back.",
+      },
+      { h2: "Where to ask for an email address" },
+      {
+        p: "You do not need to rely on a single pop-up. A few well-placed sign-up points work better than one aggressive one.",
+      },
+      {
+        ul: [
+          "A pop-up or slide-in for first-time visitors (more on timing below).",
+          "A sign-up box in the footer of every page.",
+          "A short line near the top of the homepage if you run an ongoing offer.",
+          "A back-in-stock alert on sold-out products.",
+          "The checkout, where customers can tick a box to receive marketing emails.",
+        ],
+      },
+      { h2: "Get the pop-up timing right" },
+      {
+        p: "A pop-up that appears the instant someone lands blocks the very products they came to see. On a phone, it can cover the whole screen before the page has even loaded. That is usually when people close it without reading, or leave altogether.",
+      },
+      {
+        p: "Instead, let visitors look around first. Common approaches are showing it after someone has been on the site for a little while, after they scroll part way down a page, or when they move to leave on desktop. Show it once, and do not show it again to people who have closed it or already subscribed. On mobile, a smaller slide-in from the bottom is often kinder than a full-screen box.",
+      },
+      { h2: "Give people a reason to sign up" },
+      {
+        p: "'Subscribe to our newsletter' rarely persuades anyone. Tell visitors what they get. A discount on the first order is common, but it is not the only option, and it is worth thinking about your margins before you offer one.",
+      },
+      {
+        ul: [
+          "A welcome discount or free shipping on the first order.",
+          "Early access to new products or limited drops.",
+          "A useful guide, such as a sizing guide, care guide or recipe ideas.",
+          "Entry into a seasonal giveaway, if the rules are clear and fair.",
+        ],
+      },
+      {
+        p: "Keep the form short: an email address is enough. You can ask for a first name if you plan to use it. Make sure it is clear what people are signing up for, and follow the consent rules that apply in the countries you sell to.",
+      },
+      { h2: "Set up a welcome flow" },
+      {
+        p: "Capturing the address is only the start. The first few emails after someone signs up matter most, because that is when they are paying the most attention. Shopify has its own email tools, and many stores use a dedicated email platform such as Klaviyo. Either way, I usually build a simple welcome flow like this:",
+      },
+      {
+        ol: [
+          "Immediately: a thank-you email with the promised discount or guide, plus a link back to the store.",
+          "A day or two later: your story, what makes your products different and a few best-sellers.",
+          "A few days after that: answers to common doubts, such as delivery times, returns and reviews from real customers.",
+          "Near the end of the offer: a friendly reminder if the discount has an expiry date.",
+        ],
+      },
+      {
+        p: "Once someone buys, they should move out of this flow and into your customer emails. Nobody likes being offered a first-order discount after they have already ordered.",
+      },
+      { h2: "A quick email capture checklist" },
+      {
+        ul: [
+          "The pop-up waits before appearing and shows only once.",
+          "It looks good and closes easily on a phone.",
+          "The offer is clear, and the code actually works at checkout.",
+          "The footer sign-up form is connected to your email tool.",
+          "The welcome flow sends, and buyers exit it after ordering.",
+          "You have tested the whole journey with your own email address.",
+        ],
+      },
+      { h2: "Want help setting this up?" },
+      {
+        p: "If your Shopify store gets visitors but your email list is not growing, I can help you set up sign-up forms, offers and a welcome flow that fit your brand. Get in touch and tell me a little about your store.",
+      },
+    ],
+  },
+  {
     slug: "email-automation-sequences-every-service-business-should-have",
     title: "Email automation sequences every service business should have",
     excerpt:
