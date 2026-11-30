@@ -29,6 +29,8 @@ import {
 } from "@/components/site/live";
 import { NotesWall } from "@/components/site/notes";
 import { LeadFlowDemo } from "@/components/site/leadflow";
+import { AutomationCard } from "@/components/site/automation";
+import { automationCases } from "@/lib/automations";
 import { AutoVideo, WordRise } from "@/components/site/effects";
 import { BookCallButton, EmailButton } from "@/components/site/contact-actions";
 import {
@@ -300,6 +302,35 @@ export function HomePage() {
           <div className="mt-14">
             <LeadFlowDemo />
           </div>
+        </div>
+      </section>
+
+      {/* CRM & automation case studies */}
+      <section id="automation" className="container-x scroll-mt-24 py-24 md:py-32">
+        <SectionHead
+          eyebrow={h.automation.eyebrow}
+          title={
+            <>
+              {h.automation.title} <em>{h.automation.titleEm}</em>
+            </>
+          }
+          intro={h.automation.intro}
+        />
+        <div className="mt-14 grid gap-5 md:grid-cols-2">
+          {automationCases.map((c, i) => (
+            <Reveal key={c.slug} delay={(i % 2) * 80}>
+              <AutomationCard c={c} />
+            </Reveal>
+          ))}
+        </div>
+        {h.automation.note && (
+          <p className="mt-6 text-center text-sm text-muted-foreground">{h.automation.note}</p>
+        )}
+        <div className="mt-12 flex justify-center">
+          <Link to="/automation" className="group btn btn-outline">
+            {h.automation.seeAll}
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
       </section>
 

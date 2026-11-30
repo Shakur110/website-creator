@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
-import { CtaBand, PageHero, ProjectCard, Reveal } from "@/components/site/parts";
+import { CtaBand, PageHero, ProjectCard, Reveal, SectionHead } from "@/components/site/parts";
+import { AutomationCard } from "@/components/site/automation";
+import { automationCases } from "@/lib/automations";
 import { CATEGORIES, projects, siteStats } from "@/lib/projects";
 import { absUrl, breadcrumbLd, canonicalLink, PERSON_ID, shareTags } from "@/lib/seo";
 
@@ -99,6 +101,26 @@ function Work() {
               <ProjectCard project={p} />
             </Reveal>
           ))}
+        </div>
+      </section>
+      <section className="border-t border-border bg-surface/60 py-24 md:py-28">
+        <div className="container-x">
+          <SectionHead
+            eyebrow="CRM & automation"
+            title={
+              <>
+                The systems <em>behind the websites.</em>
+              </>
+            }
+            intro="Forms, CRMs, payments and email automations I connected for clients, with every step labelled built, planned or concept."
+          />
+          <div className="mt-12 grid gap-5 md:grid-cols-2">
+            {automationCases.map((c, i) => (
+              <Reveal key={c.slug} delay={(i % 2) * 80}>
+                <AutomationCard c={c} />
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
       <CtaBand />

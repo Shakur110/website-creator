@@ -251,6 +251,15 @@ export const de: Dict = {
         },
       ],
     },
+    automation: {
+      eyebrow: "CRM & Automatisierung",
+      title: "Echte Geschäftsprobleme,",
+      titleEm: "gelöst mit Systemen.",
+      intro:
+        "Formulare, CRMs, Zahlungen und E-Mail-Automationen, die ich hinter Kunden-Websites verbunden habe. Jeder Schritt ist als Built (umgesetzt), Planned (geplant) oder Concept gekennzeichnet.",
+      note: "Fallstudien auf Englisch.",
+      seeAll: "Alle Fallstudien",
+    },
     lead: {
       eyebrow: "Schnelle Reaktion",
       title: "So wird aus einer Anfrage",

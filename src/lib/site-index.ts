@@ -6,6 +6,7 @@ import { homePath, LOCALE_META, LOCALES } from "@/i18n";
 import { faqs } from "@/lib/faqs";
 import { contactLinks, projects, services, siteStats, toolGroups } from "@/lib/projects";
 import { publishedPosts } from "@/lib/posts";
+import { automationCases } from "@/lib/automations";
 import { absUrl } from "@/lib/seo";
 
 const esc = (s: string) =>
@@ -33,6 +34,8 @@ export function sitemapXml() {
     })),
     { path: "/work", priority: "0.8" },
     ...projects.map((p) => ({ path: `/work/${p.slug}`, priority: "0.6" })),
+    { path: "/automation", priority: "0.8" },
+    ...automationCases.map((c) => ({ path: `/automation/${c.slug}`, priority: "0.7" })),
     { path: "/blog", lastmod: latest, priority: "0.8" },
     ...posts.map((p) => ({ path: `/blog/${p.slug}`, lastmod: p.date, priority: "0.7" })),
   ];
@@ -83,6 +86,7 @@ ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 
 - [Home](${absUrl("/")}): services, about, process, FAQ and contact
 - [Work](${absUrl("/work")}): featured website projects with live links
+- [Automation](${absUrl("/automation")}): CRM and automation case studies
 - [Blog](${absUrl("/blog")}): a new practical article every day
 - Translated home pages: ${LOCALES.filter((l) => l !== "en")
     .map((l) => `[${LOCALE_META[l].native}](${absUrl(homePath(l))})`)
@@ -91,6 +95,12 @@ ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 ## Featured projects
 
 ${projects.map((p) => `- [${p.title}](${absUrl(`/work/${p.slug}`)}): ${p.category}${p.liveUrl ? ` (live site: ${p.liveUrl})` : ""}`).join("\n")}
+
+## CRM & automation case studies
+
+Each step in these case studies is labelled built, planned or concept on the page.
+
+${automationCases.map((c) => `- [${c.client}: ${c.kind}](${absUrl(`/automation/${c.slug}`)}): ${c.problem} Status: ${c.status.label}. Tools: ${c.tools.join(", ")}.`).join("\n")}
 
 ## Articles
 

@@ -164,6 +164,15 @@ export const en = {
         includes,
       })),
     },
+    automation: {
+      eyebrow: "CRM & automation",
+      title: "Real business problems,",
+      titleEm: "solved with systems.",
+      intro:
+        "The forms, CRMs, payments and email automations I've connected behind client websites. Every step is labelled built, planned or concept.",
+      note: "",
+      seeAll: "All automation case studies",
+    },
     lead: {
       eyebrow: "Speed to lead",
       title: "Watch a lead get",

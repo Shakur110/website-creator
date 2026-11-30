@@ -16,6 +16,8 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AutomationIndexRouteImport } from './routes/automation.index'
+import { Route as AutomationSlugRouteImport } from './routes/automation.$slug'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as WorkIndexRouteImport } from './routes/work.index'
@@ -56,6 +58,16 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AutomationIndexRoute = AutomationIndexRouteImport.update({
+  id: '/automation/',
+  path: '/automation/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AutomationSlugRoute = AutomationSlugRouteImport.update({
+  id: '/automation/$slug',
+  path: '/automation/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -85,8 +97,10 @@ export interface FileRoutesByFullPath {
   '/llms.txt': typeof LlmsDottxtRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/automation/$slug': typeof AutomationSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/automation/': typeof AutomationIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/work/': typeof WorkIndexRoute
 }
@@ -98,8 +112,10 @@ export interface FileRoutesByTo {
   '/llms.txt': typeof LlmsDottxtRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/automation/$slug': typeof AutomationSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/automation': typeof AutomationIndexRoute
   '/blog': typeof BlogIndexRoute
   '/work': typeof WorkIndexRoute
 }
@@ -112,8 +128,10 @@ export interface FileRoutesById {
   '/llms.txt': typeof LlmsDottxtRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/automation/$slug': typeof AutomationSlugRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/automation/': typeof AutomationIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/work/': typeof WorkIndexRoute
 }
@@ -127,8 +145,10 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/services'
     | '/sitemap.xml'
+    | '/automation/$slug'
     | '/blog/$slug'
     | '/work/$slug'
+    | '/automation/'
     | '/blog/'
     | '/work/'
   fileRoutesByTo: FileRoutesByTo
@@ -140,8 +160,10 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/services'
     | '/sitemap.xml'
+    | '/automation/$slug'
     | '/blog/$slug'
     | '/work/$slug'
+    | '/automation'
     | '/blog'
     | '/work'
   id:
@@ -153,8 +175,10 @@ export interface FileRouteTypes {
     | '/llms.txt'
     | '/services'
     | '/sitemap.xml'
+    | '/automation/$slug'
     | '/blog/$slug'
     | '/work/$slug'
+    | '/automation/'
     | '/blog/'
     | '/work/'
   fileRoutesById: FileRoutesById
@@ -167,8 +191,10 @@ export interface RootRouteChildren {
   LlmsDottxtRoute: typeof LlmsDottxtRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  AutomationSlugRoute: typeof AutomationSlugRoute
   BlogSlugRoute: typeof BlogSlugRoute
   WorkSlugRoute: typeof WorkSlugRoute
+  AutomationIndexRoute: typeof AutomationIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   WorkIndexRoute: typeof WorkIndexRoute
 }
@@ -224,6 +250,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/automation/': {
+      id: '/automation/'
+      path: '/automation'
+      fullPath: '/automation/'
+      preLoaderRoute: typeof AutomationIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/automation/$slug': {
+      id: '/automation/$slug'
+      path: '/automation/$slug'
+      fullPath: '/automation/$slug'
+      preLoaderRoute: typeof AutomationSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -263,8 +303,10 @@ const rootRouteChildren: RootRouteChildren = {
   LlmsDottxtRoute: LlmsDottxtRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  AutomationSlugRoute: AutomationSlugRoute,
   BlogSlugRoute: BlogSlugRoute,
   WorkSlugRoute: WorkSlugRoute,
+  AutomationIndexRoute: AutomationIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   WorkIndexRoute: WorkIndexRoute,
 }

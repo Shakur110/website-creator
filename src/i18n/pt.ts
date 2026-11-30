@@ -251,6 +251,15 @@ export const pt: Dict = {
         },
       ],
     },
+    automation: {
+      eyebrow: "CRM e automação",
+      title: "Problemas reais de negócio,",
+      titleEm: "resolvidos com sistemas.",
+      intro:
+        "Os formulários, CRMs, pagamentos e automações de e-mail que conectei aos sites dos meus clientes. Cada etapa é marcada como Built (implementada), Planned (prevista) ou Concept.",
+      note: "Estudos de caso em inglês.",
+      seeAll: "Todos os estudos de caso",
+    },
     lead: {
       eyebrow: "Resposta rápida",
       title: "Veja um lead",
