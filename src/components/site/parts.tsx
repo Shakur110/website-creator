@@ -70,12 +70,12 @@ export function ImagePlaceholder({
     <div
       role="img"
       aria-label={label}
-      className={`relative flex h-full w-full flex-col justify-end overflow-hidden bg-navy p-6 text-[oklch(0.95_0.012_82)] md:p-10 ${className}`}
+      className={`relative flex h-full w-full flex-col justify-end overflow-hidden bg-navy p-6 text-[oklch(0.96_0.006_100)] md:p-10 ${className}`}
     >
       {sub && (
         <p className="relative text-xs font-semibold uppercase tracking-[0.16em] text-sky">{sub}</p>
       )}
-      <p className="relative mt-2 font-serif text-3xl md:text-5xl">{label}</p>
+      <p className="relative mt-2 font-display text-3xl md:text-5xl">{label}</p>
     </div>
   );
 }
@@ -185,7 +185,7 @@ export function ProjectCard({ project }: { project: Project }) {
             <p className="text-sm font-medium text-muted-foreground">
               {project.industry} · {project.category}
             </p>
-            <h3 className="mt-1.5 font-serif text-3xl transition-colors group-hover:text-brand-ink md:text-4xl">
+            <h3 className="mt-1.5 font-display text-3xl transition-colors group-hover:text-brand-ink md:text-4xl">
               {project.title}
             </h3>
           </div>
@@ -237,10 +237,12 @@ export function CtaBand({ title, copy }: { title?: ReactNode; copy?: string }) {
   const c = useT().cta;
   return (
     <section id="contact" className="container-x scroll-mt-24 py-20 md:py-28">
-      <Reveal className="relative overflow-hidden rounded-lg bg-navy px-6 py-16 text-[oklch(0.95_0.012_82)] md:px-16 md:py-24">
+      <Reveal className="cta-band relative overflow-hidden rounded-lg bg-brand px-6 py-16 text-[oklch(0.15_0.01_120)] md:px-16 md:py-24">
         <div className="relative">
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky">{c.eyebrow}</p>
-          <h2 className="display mt-4 max-w-4xl text-4xl md:text-7xl [&_em]:text-sky">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-black/60">
+            {c.eyebrow}
+          </p>
+          <h2 className="display mt-4 max-w-4xl text-4xl md:text-7xl">
             {title ?? (
               <>
                 {c.title} <em>{c.titleEm}</em>
@@ -248,12 +250,10 @@ export function CtaBand({ title, copy }: { title?: ReactNode; copy?: string }) {
             )}
           </h2>
           <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-lg text-lg leading-relaxed text-[oklch(0.95_0.012_82/0.75)]">
-              {copy ?? c.copy}
-            </p>
+            <p className="max-w-lg text-lg leading-relaxed text-black/75">{copy ?? c.copy}</p>
             <div className="flex flex-wrap gap-3">
-              <BookCallButton className="btn btn-light" />
-              <EmailButton className="btn border border-[oklch(0.95_0.012_82/0.35)] hover:border-[oklch(0.95_0.012_82)]" />
+              <BookCallButton className="btn bg-[oklch(0.15_0.01_120)] text-[oklch(0.96_0.006_100)] hover:bg-black" />
+              <EmailButton className="btn border border-black/35 hover:border-black" />
             </div>
           </div>
         </div>

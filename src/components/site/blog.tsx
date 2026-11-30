@@ -87,15 +87,15 @@ export function PostMeta({ post }: { post: Post }) {
   );
 }
 
-/** Flat, muted cover colours per category (no gradients). */
+/** Flat cover with the category name and icon (no gradients). */
 const coverStyle: Record<string, { icon: typeof Globe; bg: string }> = {
-  "CRM & Automation": { icon: Workflow, bg: "bg-[#2e4438]" },
-  Shopify: { icon: ShoppingBag, bg: "bg-[#4f4a2a]" },
-  "AI Tools": { icon: Cpu, bg: "bg-[#3a3346]" },
-  Planning: { icon: ClipboardList, bg: "bg-[#6b3420]" },
-  Platforms: { icon: LayoutTemplate, bg: "bg-[#2a2723]" },
-  Redesign: { icon: RefreshCcw, bg: "bg-[#6b3420]" },
-  Websites: { icon: Globe, bg: "bg-[#2a2723]" },
+  "CRM & Automation": { icon: Workflow, bg: "bg-[#232321]" },
+  Shopify: { icon: ShoppingBag, bg: "bg-[#232321]" },
+  "AI Tools": { icon: Cpu, bg: "bg-[#232321]" },
+  Planning: { icon: ClipboardList, bg: "bg-[#232321]" },
+  Platforms: { icon: LayoutTemplate, bg: "bg-[#232321]" },
+  Redesign: { icon: RefreshCcw, bg: "bg-[#232321]" },
+  Websites: { icon: Globe, bg: "bg-[#232321]" },
 };
 
 /** The post's image, or a designed cover in the category's colour when it has none. */
@@ -109,18 +109,18 @@ export function PostCover({ post, className = "" }: { post: Post; className?: st
         className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] ${className}`}
       />
     );
-  const style = coverStyle[post.category] ?? { icon: Globe, bg: "bg-[#2a2723]" };
+  const style = coverStyle[post.category] ?? { icon: Globe, bg: "bg-[#232321]" };
   const Icon = style.icon;
   return (
     <div
       aria-hidden
-      className={`relative flex h-full w-full items-end overflow-hidden ${style.bg} p-6 text-[#efe8dd] md:p-8 ${className}`}
+      className={`relative flex h-full w-full items-end overflow-hidden ${style.bg} p-6 text-[#f2f2ee] md:p-8 ${className}`}
     >
       <Icon
-        className="absolute right-6 top-6 h-10 w-10 opacity-30 md:h-12 md:w-12"
+        className="absolute right-6 top-6 h-10 w-10 text-[oklch(0.9_0.19_122)] md:h-12 md:w-12"
         strokeWidth={1.25}
       />
-      <p className="relative font-serif text-2xl md:text-3xl">{post.category}</p>
+      <p className="relative font-display text-2xl md:text-3xl">{post.category}</p>
     </div>
   );
 }

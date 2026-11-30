@@ -240,7 +240,7 @@ export function SiteFooter() {
   return (
     <footer className="dark bg-background text-foreground">
       <div className="container-x py-14 md:py-20">
-        <p className="display max-w-4xl text-3xl leading-tight md:text-[2.75rem]">
+        <p className="display max-w-4xl text-2xl leading-tight md:text-[2.1rem]">
           {t.footer.blurb}
         </p>
         <ul
@@ -334,7 +334,7 @@ export function MobileCta() {
 function Logo() {
   return (
     <span className="flex items-baseline gap-2 whitespace-nowrap">
-      <span className="font-serif text-xl leading-none sm:text-2xl">Onjoko Tunde</span>
+      <span className="font-display text-xl leading-none sm:text-2xl">Onjoko Tunde</span>
       <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand-ink" />
     </span>
   );

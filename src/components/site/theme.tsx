@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { useT } from "@/i18n";
 
 /**
- * Runs in <head> before the page paints: applies the saved theme (paper by default).
+ * Runs in <head> before the page paints: applies the saved theme (dark by default).
  */
-export const earlyScript = `(function(){try{var d=document.documentElement;if(localStorage.getItem('theme')==='dark')d.classList.add('dark');}catch(e){}})();`;
+export const earlyScript = `(function(){try{var d=document.documentElement;if(localStorage.getItem('theme')!=='light')d.classList.add('dark');}catch(e){}})();`;
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const t = useT().theme;

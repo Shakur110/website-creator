@@ -178,7 +178,7 @@ export function HomePage() {
               {stats.map(([n, l]) => (
                 <div key={l} className="bg-card p-5">
                   <dt className="sr-only">{l}</dt>
-                  <dd className="font-serif text-4xl">
+                  <dd className="font-display text-4xl">
                     {n === siteStats.since ? n : <CountUp value={n} />}
                   </dd>
                   <dd className="mt-1 text-xs leading-snug text-muted-foreground">{l}</dd>
@@ -237,7 +237,7 @@ export function HomePage() {
                       <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                         {s.n}
                       </span>
-                      <span className="mt-1 block font-serif text-2xl">{s.title}</span>
+                      <span className="mt-1 block font-display text-2xl">{s.title}</span>
                       <span className="mt-2 block leading-relaxed text-muted-foreground">
                         {s.short}
                       </span>
@@ -271,8 +271,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Speed to lead demo: an ink band (the `dark` class switches the colour tokens inside it) */}
-      <section className="dark bg-background py-24 text-foreground md:py-32">
+      {/* Speed to lead demo: a contrasting band */}
+      <section className="border-y border-border bg-surface py-24 md:py-32">
         <div className="container-x">
           <SectionHead
             eyebrow={h.lead.eyebrow}
@@ -365,14 +365,14 @@ export function HomePage() {
             return (
               <Reveal key={step.title} delay={i * 60} className="h-full">
                 <li className="relative h-full rounded-lg border border-border bg-card p-7">
-                  <span className="font-serif text-5xl leading-none text-brand-ink">
+                  <span className="font-display text-5xl leading-none text-brand-ink">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <StepIcon
                     className="absolute right-7 top-8 h-5 w-5 text-muted-foreground"
                     strokeWidth={1.5}
                   />
-                  <h3 className="mt-6 font-serif text-2xl">{step.title}</h3>
+                  <h3 className="mt-6 font-display text-2xl">{step.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{step.text}</p>
                 </li>
               </Reveal>
