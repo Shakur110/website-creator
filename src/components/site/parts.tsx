@@ -54,7 +54,7 @@ export const domainOf = (url?: string) =>
     : "";
 
 /**
- * Shown where a project has no cover yet: a blue gradient card with the
+ * Shown where a project has no cover yet: a plain ink card with the
  * project name. Visitors never see file names or "placeholder" wording.
  */
 export function ImagePlaceholder({
@@ -70,20 +70,12 @@ export function ImagePlaceholder({
     <div
       role="img"
       aria-label={label}
-      className={`relative flex h-full w-full flex-col justify-end overflow-hidden bg-gradient-to-br from-brand to-navy p-6 text-white md:p-10 ${className}`}
+      className={`relative flex h-full w-full flex-col justify-end overflow-hidden bg-navy p-6 text-[oklch(0.95_0.012_82)] md:p-10 ${className}`}
     >
-      <div
-        aria-hidden
-        className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-sky/20 blur-2xl"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.08] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:40px_40px]"
-      />
       {sub && (
         <p className="relative text-xs font-semibold uppercase tracking-[0.16em] text-sky">{sub}</p>
       )}
-      <p className="relative mt-2 text-3xl font-bold tracking-tight md:text-4xl">{label}</p>
+      <p className="relative mt-2 font-serif text-3xl md:text-5xl">{label}</p>
     </div>
   );
 }
@@ -111,7 +103,7 @@ export function BrowserFrame({
   fallback?: ReactNode;
 }) {
   return (
-    <div className={`overflow-hidden rounded-2xl border border-border bg-card frame ${className}`}>
+    <div className={`overflow-hidden rounded-lg border border-border bg-card frame ${className}`}>
       <div className="flex items-center gap-3 border-b border-border bg-surface px-4 py-2.5">
         <div className="flex gap-1.5" aria-hidden>
           <span className="h-2.5 w-2.5 rounded-full bg-foreground/15" />
@@ -151,7 +143,7 @@ export function ProjectImage({
   if (project.cover && project.coverIsShowcase) {
     // A finished presentation board: show it as-is, no extra browser frame.
     return (
-      <div className="aspect-[16/10] overflow-hidden rounded-2xl border border-border bg-surface frame">
+      <div className="aspect-[16/10] overflow-hidden rounded-lg border border-border bg-surface frame">
         <img
           src={project.cover}
           srcSet={
@@ -193,11 +185,11 @@ export function ProjectCard({ project }: { project: Project }) {
             <p className="text-sm font-medium text-muted-foreground">
               {project.industry} · {project.category}
             </p>
-            <h3 className="mt-1.5 text-2xl font-bold tracking-tight transition-colors group-hover:text-brand-ink md:text-3xl">
+            <h3 className="mt-1.5 font-serif text-3xl transition-colors group-hover:text-brand-ink md:text-4xl">
               {project.title}
             </h3>
           </div>
-          <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-white">
+          <span className="mt-1 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-300 group-hover:border-brand group-hover:bg-brand group-hover:text-primary-foreground">
             <ArrowUpRight className="h-4 w-4" />
           </span>
         </div>
@@ -209,7 +201,7 @@ export function ProjectCard({ project }: { project: Project }) {
           rel="noreferrer"
           className="chip mt-4 transition-colors hover:border-brand hover:text-brand-ink"
         >
-          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" aria-hidden />
           Live · {domainOf(project.liveUrl)}
         </a>
       )}
@@ -245,18 +237,10 @@ export function CtaBand({ title, copy }: { title?: ReactNode; copy?: string }) {
   const c = useT().cta;
   return (
     <section id="contact" className="container-x scroll-mt-24 py-20 md:py-28">
-      <Reveal className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-br from-brand to-navy px-6 py-16 text-white md:px-16 md:py-24">
-        <div
-          aria-hidden
-          className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:40px_40px]"
-        />
-        <div
-          aria-hidden
-          className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-sky/25 blur-3xl"
-        />
+      <Reveal className="relative overflow-hidden rounded-lg bg-navy px-6 py-16 text-[oklch(0.95_0.012_82)] md:px-16 md:py-24">
         <div className="relative">
-          <p className="font-mono text-xs uppercase tracking-[0.14em] text-sky">{c.eyebrow}</p>
-          <h2 className="display mt-4 max-w-4xl text-4xl text-white md:text-6xl [&_em]:text-sky">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky">{c.eyebrow}</p>
+          <h2 className="display mt-4 max-w-4xl text-4xl md:text-7xl [&_em]:text-sky">
             {title ?? (
               <>
                 {c.title} <em>{c.titleEm}</em>
@@ -264,10 +248,12 @@ export function CtaBand({ title, copy }: { title?: ReactNode; copy?: string }) {
             )}
           </h2>
           <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-lg text-lg leading-relaxed text-white/80">{copy ?? c.copy}</p>
+            <p className="max-w-lg text-lg leading-relaxed text-[oklch(0.95_0.012_82/0.75)]">
+              {copy ?? c.copy}
+            </p>
             <div className="flex flex-wrap gap-3">
               <BookCallButton className="btn btn-light" />
-              <EmailButton className="btn border border-white/35 text-white hover:border-white hover:bg-white/10" />
+              <EmailButton className="btn border border-[oklch(0.95_0.012_82/0.35)] hover:border-[oklch(0.95_0.012_82)]" />
             </div>
           </div>
         </div>
@@ -289,10 +275,6 @@ export function PageHero({
 }) {
   return (
     <section className="relative overflow-hidden">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-brand-soft blur-3xl"
-      />
       <div className="container-x relative pb-14 pt-36 md:pb-20 md:pt-44">
         <p className="eyebrow animate-rise">{eyebrow}</p>
         <h1

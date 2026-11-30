@@ -10,7 +10,7 @@ import {
   MessageCircle,
   RefreshCcw,
   ShoppingBag,
-  Sparkles,
+  Cpu,
   Twitter,
   Workflow,
 } from "lucide-react";
@@ -65,7 +65,7 @@ export function PostBody({ blocks }: { blocks: Block[] }) {
               src={b.img}
               alt={b.alt}
               loading="lazy"
-              className="w-full rounded-2xl border border-border frame"
+              className="w-full rounded-lg border border-border frame"
             />
             {b.caption && (
               <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
@@ -87,14 +87,15 @@ export function PostMeta({ post }: { post: Post }) {
   );
 }
 
-const coverStyle: Record<string, { icon: typeof Globe; from: string }> = {
-  "CRM & Automation": { icon: Workflow, from: "from-[#1f8a70]" },
-  Shopify: { icon: ShoppingBag, from: "from-[#4a7c1f]" },
-  "AI Tools": { icon: Sparkles, from: "from-[#6d3be0]" },
-  Planning: { icon: ClipboardList, from: "from-brand" },
-  Platforms: { icon: LayoutTemplate, from: "from-brand" },
-  Redesign: { icon: RefreshCcw, from: "from-brand" },
-  Websites: { icon: Globe, from: "from-brand" },
+/** Flat, muted cover colours per category (no gradients). */
+const coverStyle: Record<string, { icon: typeof Globe; bg: string }> = {
+  "CRM & Automation": { icon: Workflow, bg: "bg-[#2e4438]" },
+  Shopify: { icon: ShoppingBag, bg: "bg-[#4f4a2a]" },
+  "AI Tools": { icon: Cpu, bg: "bg-[#3a3346]" },
+  Planning: { icon: ClipboardList, bg: "bg-[#6b3420]" },
+  Platforms: { icon: LayoutTemplate, bg: "bg-[#2a2723]" },
+  Redesign: { icon: RefreshCcw, bg: "bg-[#6b3420]" },
+  Websites: { icon: Globe, bg: "bg-[#2a2723]" },
 };
 
 /** The post's image, or a designed cover in the category's colour when it has none. */
@@ -108,24 +109,18 @@ export function PostCover({ post, className = "" }: { post: Post; className?: st
         className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03] ${className}`}
       />
     );
-  const style = coverStyle[post.category] ?? { icon: Globe, from: "from-brand" };
+  const style = coverStyle[post.category] ?? { icon: Globe, bg: "bg-[#2a2723]" };
   const Icon = style.icon;
   return (
     <div
       aria-hidden
-      className={`relative flex h-full w-full items-end overflow-hidden bg-gradient-to-br ${style.from} to-navy p-6 md:p-8 ${className}`}
+      className={`relative flex h-full w-full items-end overflow-hidden ${style.bg} p-6 text-[#efe8dd] md:p-8 ${className}`}
     >
-      <div className="absolute inset-0 opacity-[0.08] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:40px_40px]" />
-      <div className="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-white/15 blur-2xl" />
       <Icon
-        className="absolute right-6 top-6 h-14 w-14 text-white/25 md:h-20 md:w-20"
+        className="absolute right-6 top-6 h-10 w-10 opacity-30 md:h-12 md:w-12"
         strokeWidth={1.25}
       />
-      <div className="relative">
-        <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white">
-          {post.category}
-        </span>
-      </div>
+      <p className="relative font-serif text-2xl md:text-3xl">{post.category}</p>
     </div>
   );
 }
@@ -135,7 +130,7 @@ export function PostCard({ post, featured = false }: { post: Post; featured?: bo
     <Link
       to="/blog/$slug"
       params={{ slug: post.slug }}
-      className={`group flex h-full overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-xl hover:shadow-brand/10 ${
+      className={`group flex h-full overflow-hidden rounded-lg border border-border bg-card transition-all duration-300 hover:border-brand ${
         featured ? "flex-col md:flex-row" : "flex-col"
       }`}
     >
@@ -192,7 +187,7 @@ export function TableOfContents({ blocks }: { blocks: Block[] }) {
   const headings = blocks.flatMap((b) => ("h2" in b ? [b.h2] : []));
   if (headings.length < 3) return null;
   return (
-    <nav aria-label="In this article" className="rounded-2xl border border-border bg-surface p-6">
+    <nav aria-label="In this article" className="rounded-lg border border-border bg-surface p-6">
       <p className="text-xs font-bold uppercase tracking-[0.14em] text-brand-ink">
         In this article
       </p>
@@ -228,7 +223,7 @@ export function ShareButtons({ title }: { title: string }) {
     { label: "WhatsApp", icon: MessageCircle, href: `https://wa.me/?text=${t}%20${u}` },
   ];
   const btn =
-    "flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card transition-colors hover:border-brand hover:bg-brand hover:text-white";
+    "flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card transition-colors hover:border-brand hover:bg-brand hover:text-primary-foreground";
   return (
     <div className="flex items-center gap-2">
       <span className="mr-1 text-sm font-semibold">Share</span>

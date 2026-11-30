@@ -131,7 +131,7 @@ function EmailModal({ onClose }: { onClose: () => void }) {
   };
 
   const field =
-    "w-full rounded-xl border border-input bg-background/60 px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-brand-ink";
+    "w-full rounded-md border border-input bg-background/60 px-4 py-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-brand-ink";
   const label =
     "mb-1.5 block font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground";
   const err = (k: "name" | "email" | "details") =>
@@ -151,7 +151,7 @@ function EmailModal({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="email-modal-title"
-        className="animate-rise max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-[1.75rem] border border-border bg-card p-6 shadow-2xl sm:rounded-[1.75rem] md:p-8"
+        className="animate-rise max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-[1.75rem] border border-border bg-card p-6 shadow-2xl sm:rounded-lg md:p-8"
       >
         <div className="flex items-start justify-between gap-6">
           <div>

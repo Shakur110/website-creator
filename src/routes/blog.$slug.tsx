@@ -127,7 +127,7 @@ function Article() {
               {post.excerpt}
             </p>
             <div className="mt-8 flex items-center gap-3 border-t border-border pt-6">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-white">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand text-sm font-bold text-primary-foreground">
                 OT
               </span>
               <div>

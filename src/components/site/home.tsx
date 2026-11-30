@@ -21,17 +21,12 @@ import {
 import { CtaBand, ProjectCard, Reveal, SectionHead } from "@/components/site/parts";
 import { PostCard } from "@/components/site/blog";
 import { Testimonials } from "@/components/site/testimonials";
-import {
-  AvailabilityBadge,
-  CountUp,
-  PipelineConsole,
-  ServiceMarquee,
-} from "@/components/site/live";
+import { AvailabilityBadge, CountUp } from "@/components/site/live";
 import { NotesWall } from "@/components/site/notes";
 import { LeadFlowDemo } from "@/components/site/leadflow";
 import { AutomationCard } from "@/components/site/automation";
 import { automationCases } from "@/lib/automations";
-import { AutoVideo, WordRise } from "@/components/site/effects";
+import { AutoVideo } from "@/components/site/effects";
 import { BookCallButton, EmailButton } from "@/components/site/contact-actions";
 import {
   contactLinks,
@@ -43,7 +38,7 @@ import {
   toolGroups,
 } from "@/lib/projects";
 import { publishedPosts } from "@/lib/posts";
-import { fmt, useLocale, useT } from "@/i18n";
+import { fmt, useT } from "@/i18n";
 
 /** The one-page home, rendered at "/" (English) and "/fr", "/es", "/de", "/pt". */
 const serviceIcons = [LayoutTemplate, RefreshCcw, ShoppingBag, Target, Workflow, Bot];
@@ -53,7 +48,6 @@ const processIcons = [MessagesSquare, PenTool, Code2, Rocket];
 export function HomePage() {
   const t = useT();
   const h = t.home;
-  const locale = useLocale();
   const hero = (featuredProjects.find((p) => p.slug === "thrive-wm") ?? featuredProjects[0])!;
   const grid = featuredProjects.filter((p) => p.slug !== hero.slug).slice(0, 4);
   const latestPosts = publishedPosts().slice(0, 3);
@@ -67,78 +61,70 @@ export function HomePage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="container-x relative pt-24 md:pt-28">
-          <p className="animate-rise font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
-            {h.welcome} <span className="text-brand-ink">onjoko.os</span>
-          </p>
-          <div className="animate-rise mt-3" style={{ animationDelay: "60ms" }}>
-            <PipelineConsole />
+      <section className="relative">
+        <div className="container-x pt-28 md:pt-32">
+          <div className="animate-rise flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              {h.role} <span className="text-brand-ink">{h.roleAnd}</span> {h.roleAi}
+            </p>
+            <AvailabilityBadge>
+              {h.available}
+              <span className="hidden sm:inline"> · {h.availableSub}</span>
+            </AvailabilityBadge>
           </div>
+          <h1
+            className="display animate-rise mt-10 max-w-[18ch] text-[3.1rem] sm:text-7xl lg:text-[5.75rem]"
+            style={{ animationDelay: "60ms" }}
+          >
+            {h.h1} <em>{h.h1Accent}</em>
+          </h1>
         </div>
-        <div className="container-x relative grid items-center gap-14 pb-12 pt-12 md:pt-16 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <div className="animate-rise">
-              <AvailabilityBadge>
-                {h.available}
-                <span className="hidden sm:inline"> · {h.availableSub}</span>
-              </AvailabilityBadge>
-            </div>
-            <p
-              className="animate-rise mt-7 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-brand-ink"
-              style={{ animationDelay: "40ms" }}
-            >
-              {h.role} <span className="text-muted-foreground">{h.roleAnd}</span> {h.roleAi}
-            </p>
-            <h1 className="display mt-4 text-5xl sm:text-6xl lg:text-7xl">
-              <WordRise key={locale} text={h.h1} accent={h.h1Accent} delay={120} />
-            </h1>
-            <p
-              className="animate-rise mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground"
-              style={{ animationDelay: "160ms" }}
-            >
-              {h.heroCopy}
-            </p>
-            <div
-              className="animate-rise mt-9 flex flex-wrap gap-3"
-              style={{ animationDelay: "220ms" }}
-            >
+        <div className="container-x grid gap-12 pb-20 pt-12 md:pt-16 lg:grid-cols-12 lg:gap-16">
+          <div className="animate-rise lg:col-span-4" style={{ animationDelay: "140ms" }}>
+            <p className="max-w-md text-lg leading-relaxed text-muted-foreground">{h.heroCopy}</p>
+            <div className="mt-9 flex flex-wrap gap-3">
               <BookCallButton label={h.bookFree} />
               <EmailButton />
             </div>
           </div>
-          <div className="animate-rise lg:col-span-6" style={{ animationDelay: "300ms" }}>
-            <div className="relative">
-              <div className="overflow-hidden rounded-2xl border border-border bg-navy frame">
-                <AutoVideo
-                  className="aspect-[16/10] w-full object-cover"
-                  src="/showreel.mp4"
-                  poster="/showreel-poster.jpg"
-                  autoPlay
-                  aria-label={fmt(h.showreelAria, { n: projects.length })}
-                />
-              </div>
+          <figure className="animate-rise lg:col-span-8" style={{ animationDelay: "220ms" }}>
+            <div className="overflow-hidden rounded-lg bg-navy frame">
+              <AutoVideo
+                className="aspect-[16/10] w-full object-cover"
+                src="/showreel.mp4"
+                poster="/showreel-poster.jpg"
+                autoPlay
+                aria-label={fmt(h.showreelAria, { n: projects.length })}
+              />
+            </div>
+            <figcaption className="mt-4 flex items-center justify-between gap-4 text-sm">
+              <span className="text-muted-foreground">
+                <span className="font-semibold text-foreground">
+                  {fmt(h.featuredSites, { n: projects.length })}
+                </span>{" "}
+                · {fmt(h.fromBuilt, { n: siteStats.websites })}
+              </span>
               <Link
                 to="/work"
-                className="group absolute -bottom-6 left-4 right-4 flex items-center justify-between gap-4 rounded-2xl border border-border bg-card/90 px-5 py-4 shadow-xl shadow-black/20 backdrop-blur md:left-auto md:right-6 md:w-80"
+                className="group inline-flex shrink-0 items-center gap-1.5 font-semibold text-foreground"
               >
-                <div>
-                  <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-brand-ink">
-                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />{" "}
-                    {h.showreel}
-                  </p>
-                  <p className="mt-1 font-bold">{fmt(h.featuredSites, { n: projects.length })}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {fmt(h.fromBuilt, { n: siteStats.websites })}
-                  </p>
-                </div>
-                <ArrowUpRight className="h-5 w-5 shrink-0 text-brand-ink transition-transform group-hover:rotate-45" />
+                <span className="link-underline">{h.work.seeAll}</span>
+                <ArrowUpRight className="h-4 w-4 text-brand-ink transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </Link>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
         </div>
-        <div className="relative pb-10 pt-8">
-          <ServiceMarquee items={h.heroServices} />
+        <div className="border-y border-border">
+          <ul className="container-x flex flex-wrap gap-x-8 gap-y-2 py-5 text-sm text-muted-foreground">
+            {h.heroServices.map((s) => (
+              <li
+                key={s}
+                className="flex items-center gap-8 after:text-brand-ink/60 after:content-['/'] last:after:content-none"
+              >
+                {s}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -151,7 +137,7 @@ export function HomePage() {
           {portrait && (
             <Reveal className="lg:col-span-5">
               <div className="relative">
-                <div className="aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-border frame">
+                <div className="aspect-[4/5] overflow-hidden rounded-lg border border-border frame">
                   <img
                     src={portrait}
                     alt="Onjoko Tunde"
@@ -159,8 +145,8 @@ export function HomePage() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <p className="absolute -bottom-4 left-5 rounded-full border border-border bg-card px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground shadow-lg">
-                  <span className="text-emerald-400">●</span> Onjoko Tunde · {h.about.since}
+                <p className="mt-4 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  Onjoko Tunde · {h.about.since}
                 </p>
               </div>
             </Reveal>
@@ -188,11 +174,11 @@ export function HomePage() {
                 <Globe2 className="h-3.5 w-3.5" /> {h.about.remote}
               </li>
             </ul>
-            <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
+            <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-4">
               {stats.map(([n, l]) => (
                 <div key={l} className="bg-card p-5">
                   <dt className="sr-only">{l}</dt>
-                  <dd className="text-3xl font-bold tracking-tight text-brand-ink">
+                  <dd className="font-serif text-4xl">
                     {n === siteStats.since ? n : <CountUp value={n} />}
                   </dd>
                   <dd className="mt-1 text-xs leading-snug text-muted-foreground">{l}</dd>
@@ -244,16 +230,14 @@ export function HomePage() {
             const Icon = serviceIcons[i] ?? LayoutTemplate;
             return (
               <Reveal key={s.n} delay={(i % 2) * 60}>
-                <details className="spotlight group rounded-2xl border border-border bg-card transition-colors open:border-brand-ink/50 hover:border-brand-ink/40">
+                <details className="group rounded-lg border border-border bg-card transition-colors open:border-brand-ink/50 hover:border-brand-ink/40">
                   <summary className="flex cursor-pointer list-none items-start gap-5 p-6 md:p-7 [&::-webkit-details-marker]:hidden">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-ink">
-                      <Icon className="h-5 w-5" />
-                    </span>
+                    <Icon className="mt-1 h-5 w-5 shrink-0 text-brand-ink" strokeWidth={1.5} />
                     <span className="flex-1">
                       <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
                         {s.n}
                       </span>
-                      <span className="mt-1 block text-xl font-bold tracking-tight">{s.title}</span>
+                      <span className="mt-1 block font-serif text-2xl">{s.title}</span>
                       <span className="mt-2 block leading-relaxed text-muted-foreground">
                         {s.short}
                       </span>
@@ -287,8 +271,8 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Speed to lead demo */}
-      <section className="border-y border-border bg-surface/60 py-24 md:py-32">
+      {/* Speed to lead demo: an ink band (the `dark` class switches the colour tokens inside it) */}
+      <section className="dark bg-background py-24 text-foreground md:py-32">
         <div className="container-x">
           <SectionHead
             eyebrow={h.lead.eyebrow}
@@ -376,20 +360,19 @@ export function HomePage() {
           intro={h.process.intro}
         />
         <ol className="relative mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          <span
-            aria-hidden
-            className="absolute left-0 right-0 top-[2.85rem] hidden h-px bg-gradient-to-r from-transparent via-brand-ink/40 to-transparent lg:block"
-          />
           {h.process.steps.map((step, i) => {
             const StepIcon = processIcons[i] ?? Rocket;
             return (
               <Reveal key={step.title} delay={i * 60} className="h-full">
-                <li className="spotlight relative h-full rounded-2xl border border-border bg-card p-7">
-                  <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-brand-ink/50 bg-background font-mono text-sm text-brand-ink">
+                <li className="relative h-full rounded-lg border border-border bg-card p-7">
+                  <span className="font-serif text-5xl leading-none text-brand-ink">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <StepIcon className="absolute right-7 top-9 h-5 w-5 text-muted-foreground" />
-                  <h3 className="mt-6 text-xl font-bold tracking-tight">{step.title}</h3>
+                  <StepIcon
+                    className="absolute right-7 top-8 h-5 w-5 text-muted-foreground"
+                    strokeWidth={1.5}
+                  />
+                  <h3 className="mt-6 font-serif text-2xl">{step.title}</h3>
                   <p className="mt-3 leading-relaxed text-muted-foreground">{step.text}</p>
                 </li>
               </Reveal>
@@ -415,7 +398,7 @@ export function HomePage() {
             </div>
           </Reveal>
           <Reveal className="md:col-span-8" delay={80}>
-            <div className="divide-y divide-border rounded-2xl border border-border bg-card">
+            <div className="divide-y divide-border rounded-lg border border-border bg-card">
               {h.faq.items.map((f) => (
                 <details key={f.q} className="group px-6 py-5 md:px-8">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-semibold [&::-webkit-details-marker]:hidden">

@@ -74,20 +74,20 @@ export function LeadFlowDemo() {
           return (
             <li
               key={s.t}
-              className={`spotlight flex items-center gap-4 rounded-2xl border p-4 transition-all duration-500 ${
+              className={`flex items-center gap-4 rounded-lg border p-4 transition-all duration-500 ${
                 now
-                  ? "border-brand-ink/60 bg-card shadow-lg shadow-brand/10"
+                  ? "border-brand-ink/60 bg-card shadow-sm"
                   : done
                     ? "border-border bg-card"
                     : "border-border/60 bg-transparent opacity-45"
               }`}
             >
               <span
-                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-colors duration-500 ${
+                className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md transition-colors duration-500 ${
                   done
                     ? i === timeline.length - 1
                       ? "bg-emerald-500 text-white"
-                      : "bg-brand text-white"
+                      : "bg-brand text-primary-foreground"
                     : "bg-brand-soft text-brand-ink"
                 }`}
               >
@@ -108,7 +108,7 @@ export function LeadFlowDemo() {
         <div className="mx-auto w-full max-w-[22rem] rounded-[2.6rem] border-[10px] border-navy bg-navy shadow-2xl shadow-navy/30">
           <div className="overflow-hidden rounded-[1.9rem] bg-background">
             <div className="flex items-center gap-3 border-b border-border px-5 py-4">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-primary-foreground">
                 <Bot className="h-4 w-4" />
               </span>
               <span>
@@ -122,10 +122,10 @@ export function LeadFlowDemo() {
               {shown.map((m, i) => (
                 <p
                   key={i}
-                  className={`animate-rise max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-snug ${
+                  className={`animate-rise max-w-[85%] rounded-lg px-4 py-2.5 text-sm leading-snug ${
                     m.from === "bot"
                       ? "self-start rounded-bl-md bg-surface text-foreground"
-                      : "self-end rounded-br-md bg-brand text-white"
+                      : "self-end rounded-br-md bg-brand text-primary-foreground"
                   }`}
                 >
                   {m.text}
@@ -133,7 +133,7 @@ export function LeadFlowDemo() {
               ))}
               {typing && (
                 <span
-                  className="flex w-fit gap-1 rounded-2xl rounded-bl-md bg-surface px-4 py-3"
+                  className="flex w-fit gap-1 rounded-lg rounded-bl-md bg-surface px-4 py-3"
                   aria-hidden
                 >
                   {[0, 1, 2].map((d) => (

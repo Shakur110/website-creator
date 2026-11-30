@@ -271,7 +271,7 @@ export const en = {
     sent: "Your email app should open with your note ready. Press send and I'll pin it to the wall.",
   },
   cta: {
-    eyebrow: "// Contact",
+    eyebrow: "Contact",
     title: "Have a project in mind?",
     titleEm: "Let's talk.",
     copy: "Book a free 15-minute call, or send me an email about your business and what your website, CRM or automations need to do.",

@@ -397,7 +397,7 @@ export const de: Dict = {
     sent: "Ihr E-Mail-Programm sollte sich mit Ihrer Notiz öffnen. Klicken Sie auf Senden und ich pinne sie an die Wand.",
   },
   cta: {
-    eyebrow: "// Kontakt",
+    eyebrow: "Kontakt",
     title: "Sie haben ein Projekt im Kopf?",
     titleEm: "Lassen Sie uns reden.",
     copy: "Buchen Sie ein kostenloses 15-Minuten-Gespräch oder schreiben Sie mir, was Ihre Website, Ihr CRM oder Ihre Automationen leisten sollen.",
