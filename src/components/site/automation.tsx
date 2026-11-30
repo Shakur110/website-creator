@@ -55,7 +55,7 @@ function Node({ step, i }: { step: FlowStep; i: number }) {
   const s = STATUS[step.status];
   return (
     <div
-      className={`relative flex h-full flex-col rounded-2xl border bg-card p-4 ${
+      className={`relative flex h-full flex-col rounded-lg border bg-card p-4 ${
         step.status === "built" ? "border-border" : "border-dashed border-border"
       }`}
     >
@@ -77,9 +77,9 @@ function Node({ step, i }: { step: FlowStep; i: number }) {
 /** A left-to-right flow of steps (stacked with down arrows on phones). */
 export function FlowDiagram({ title, steps }: { title: string; steps: FlowStep[] }) {
   return (
-    <figure className="rounded-3xl border border-border bg-background/60 p-5 md:p-6">
+    <figure className="rounded-lg border border-border bg-background/60 p-5 md:p-6">
       <figcaption className="mb-4 flex items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">
-        <span className="text-brand-ink">//</span> {title}
+        <span className="h-px w-6 bg-brand-ink" /> {title}
       </figcaption>
       <ol className="flex flex-col items-stretch gap-2 lg:flex-row">
         {steps.map((s, i) => (
@@ -109,7 +109,7 @@ export function AutomationCard({ c }: { c: AutomationCase }) {
     <Link
       to="/automation/$slug"
       params={{ slug: c.slug }}
-      className="group flex h-full flex-col rounded-3xl border border-border bg-card p-6 transition-colors hover:border-brand-ink md:p-7"
+      className="group flex h-full flex-col rounded-lg border border-border bg-card p-6 transition-colors hover:border-brand-ink md:p-7"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="font-mono text-xs text-muted-foreground">

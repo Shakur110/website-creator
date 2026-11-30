@@ -397,7 +397,7 @@ export const pt: Dict = {
     sent: "Seu aplicativo de e-mail deve abrir com o recado pronto. Clique em enviar e eu o fixo no mural.",
   },
   cta: {
-    eyebrow: "// Contato",
+    eyebrow: "Contato",
     title: "Tem um projeto em mente?",
     titleEm: "Vamos conversar.",
     copy: "Agende uma conversa gratuita de 15 minutos ou me envie um e-mail sobre o seu negócio e o que seu site, seu CRM ou suas automações precisam fazer.",

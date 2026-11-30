@@ -105,7 +105,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
         aria-expanded={open}
         aria-label={`${t.header.language}: ${LOCALE_META[locale].native}`}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-11 items-center gap-1.5 rounded-full border border-border px-3 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:border-brand-ink hover:text-foreground"
+        className="flex h-11 items-center gap-1.5 rounded-md border border-border px-3 text-xs font-medium uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:border-brand-ink hover:text-foreground"
       >
         <Globe className="h-4 w-4" />
         {locale}
@@ -113,14 +113,14 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
       {open && (
         <ul
           role="menu"
-          className="absolute right-0 top-full z-50 mt-2 w-48 overflow-hidden rounded-2xl border border-border bg-card p-1.5 shadow-xl shadow-black/15"
+          className="absolute right-0 top-full z-50 mt-2 w-48 overflow-hidden rounded-lg border border-border bg-card p-1.5 shadow-lg shadow-black/10"
         >
           {LOCALES.map((l) => (
             <li key={l} role="none">
               <HomeLink
                 locale={l}
                 onClick={() => setOpen(false)}
-                className={`flex items-center justify-between rounded-xl px-3 py-2.5 text-sm transition-colors hover:bg-brand-soft ${
+                className={`flex items-center justify-between rounded-md px-3 py-2.5 text-sm transition-colors hover:bg-brand-soft ${
                   l === locale ? "font-semibold text-brand-ink" : "text-foreground"
                 }`}
               >
@@ -157,12 +157,14 @@ export function SiteHeader() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled || open
-          ? "border-b border-border bg-background/85 backdrop-blur-md"
-          : "border-b border-transparent"
+        open
+          ? "border-b border-border bg-background"
+          : scrolled
+            ? "border-b border-border bg-background/90 backdrop-blur-md"
+            : "border-b border-transparent"
       }`}
     >
-      <div className="container-x flex items-center justify-between gap-6 py-4">
+      <div className="container-x flex items-center justify-between gap-2 py-4 sm:gap-6">
         <HomeLink
           locale={locale}
           className="flex items-center gap-2.5"
@@ -186,10 +188,12 @@ export function SiteHeader() {
           <BookCallButton className="btn btn-primary !px-4 !py-2.5" />
         </div>
         <LanguageSwitcher className="ml-auto lg:hidden" />
-        <ThemeToggle className="lg:hidden" />
+        <div className="hidden sm:block lg:hidden">
+          <ThemeToggle />
+        </div>
         <button
           type="button"
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-border lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-md border border-border lg:hidden"
           aria-label={open ? t.header.closeMenu : t.header.openMenu}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
@@ -209,6 +213,9 @@ export function SiteHeader() {
               />
             ))}
           </nav>
+          <div className="sm:hidden">
+            <ThemeToggle />
+          </div>
           <div className="grid gap-3" onClick={() => setOpen(false)}>
             <BookCallButton className="btn btn-primary w-full" />
             <EmailButton className="btn btn-outline w-full" />
@@ -231,28 +238,23 @@ export function SiteFooter() {
   ].filter((s) => s.href);
 
   return (
-    <footer className="border-t border-border bg-surface">
-      <div
-        className="marquee overflow-hidden border-b border-border py-4 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]"
-        aria-label="Skills"
-      >
-        <ul className="marquee-track flex w-max gap-8 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-          {[...skills, ...skills].map((s, i) => (
-            <li
-              key={i}
-              aria-hidden={i >= skills.length ? true : undefined}
-              className="flex shrink-0 items-center gap-8"
-            >
-              {s}
-              <span className="text-brand-ink">✦</span>
-            </li>
+    <footer className="dark bg-background text-foreground">
+      <div className="container-x py-14 md:py-20">
+        <p className="display max-w-4xl text-2xl leading-tight md:text-[2.1rem]">
+          {t.footer.blurb}
+        </p>
+        <ul
+          aria-label="Skills"
+          className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium uppercase tracking-[0.14em] text-muted-foreground"
+        >
+          {skills.map((s) => (
+            <li key={s}>{s}</li>
           ))}
         </ul>
       </div>
-      <div className="container-x grid gap-12 py-16 md:grid-cols-12">
+      <div className="container-x grid gap-12 border-t border-border py-16 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo />
-          <p className="mt-5 max-w-sm leading-relaxed text-muted-foreground">{t.footer.blurb}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <BookCallButton className="btn btn-primary !py-2.5" />
             <EmailButton className="btn btn-outline !py-2.5" />
@@ -321,7 +323,7 @@ export function MobileCta() {
         show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-6 opacity-0"
       }`}
     >
-      <div className="grid grid-cols-2 gap-2 rounded-full border border-border bg-card/95 p-2 shadow-xl shadow-black/40 backdrop-blur">
+      <div className="grid grid-cols-2 gap-2 rounded-lg border border-border bg-card p-2 shadow-lg shadow-black/20">
         <EmailButton className="btn btn-outline !px-3 !py-2.5 text-sm" label={t.header.email} />
         <BookCallButton className="btn btn-primary !px-3 !py-2.5 text-sm" />
       </div>
@@ -331,14 +333,9 @@ export function MobileCta() {
 
 function Logo() {
   return (
-    <span className="flex items-center gap-2.5">
-      <span
-        aria-hidden
-        className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white"
-      >
-        OT
-      </span>
-      <span className="whitespace-nowrap text-[15px] font-bold tracking-tight">Onjoko Tunde</span>
+    <span className="flex items-baseline gap-2 whitespace-nowrap">
+      <span className="font-display text-xl leading-none sm:text-2xl">Onjoko Tunde</span>
+      <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand-ink" />
     </span>
   );
 }

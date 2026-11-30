@@ -103,10 +103,6 @@ function AutomationCaseStudy() {
     <>
       {/* 1. Cover */}
       <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-brand-soft blur-3xl"
-        />
         <div className="container-x relative pb-10 pt-32 md:pt-40">
           <Link
             to="/automation"
@@ -145,7 +141,7 @@ function AutomationCaseStudy() {
             )}
           </div>
           {c.kind !== "Delivered project" && (
-            <p className="mt-8 max-w-3xl rounded-2xl border border-dashed border-border bg-card px-5 py-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-8 max-w-3xl rounded-lg border border-dashed border-border bg-card px-5 py-4 text-sm leading-relaxed text-muted-foreground">
               {c.kind === "Solution concept"
                 ? "This is a solution concept. Steps marked Concept were designed and proposed, not implemented. Only steps marked Built are live."
                 : "Part of this system is live and part is a proposed next phase. Each step below is labelled Built or Concept."}
@@ -186,7 +182,7 @@ function AutomationCaseStudy() {
         <Section n="06" title="Implementation">
           <div className="grid gap-4 md:grid-cols-2">
             {c.implementation.map((g) => (
-              <div key={g.title} className="rounded-2xl border border-border bg-card p-6">
+              <div key={g.title} className="rounded-lg border border-border bg-card p-6">
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-lg font-bold">{g.title}</h3>
                   <StatusBadge status={g.status} />
@@ -209,7 +205,7 @@ function AutomationCaseStudy() {
             {c.outcome.map((o) => (
               <li
                 key={o.text}
-                className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-start sm:gap-4"
+                className="flex flex-col gap-2 rounded-lg border border-border bg-card p-5 sm:flex-row sm:items-start sm:gap-4"
               >
                 <StatusBadge status={o.status} />
                 <span className="leading-relaxed">{o.text}</span>
@@ -232,7 +228,7 @@ function AutomationCaseStudy() {
           <Link
             to="/automation/$slug"
             params={{ slug: next.slug }}
-            className="group mt-4 flex items-center justify-between gap-6 rounded-3xl border border-border bg-card p-7 transition-colors hover:border-brand-ink md:p-9"
+            className="group mt-4 flex items-center justify-between gap-6 rounded-lg border border-border bg-card p-7 transition-colors hover:border-brand-ink md:p-9"
           >
             <div>
               <p className="font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">

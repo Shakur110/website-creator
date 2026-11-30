@@ -72,7 +72,7 @@ export function NotesWall() {
   };
 
   const field =
-    "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm outline-none transition-colors focus:border-brand";
+    "w-full rounded-md border border-border bg-card px-4 py-3 text-sm outline-none transition-colors focus:border-brand";
 
   return (
     <section className="py-24 md:py-32" aria-labelledby="notes-title">
@@ -156,7 +156,7 @@ export function NotesWall() {
           </form>
         </Reveal>
         <Reveal className="lg:col-span-8" delay={80}>
-          <div className="rounded-[2rem] border border-border bg-surface p-6 [background-image:radial-gradient(oklch(0.18_0.03_265/0.08)_1px,transparent_1px)] [background-size:18px_18px] md:p-10">
+          <div className="rounded-lg border border-border bg-surface p-6 [background-image:radial-gradient(oklch(0.18_0.03_265/0.08)_1px,transparent_1px)] [background-size:18px_18px] md:p-10">
             <div className="grid gap-8 pt-3 sm:grid-cols-2 xl:grid-cols-3">
               {mine && <NoteCard note={mine} i={1} pending />}
               {notes.map((n, i) => (

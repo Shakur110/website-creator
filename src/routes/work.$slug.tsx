@@ -94,10 +94,6 @@ function CaseStudy() {
     <>
       {/* Header */}
       <section className="relative overflow-hidden">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-40 -top-40 h-[32rem] w-[32rem] rounded-full bg-brand-soft blur-3xl"
-        />
         <div className="container-x relative pt-32 md:pt-40">
           <Link
             to="/work"
@@ -138,7 +134,7 @@ function CaseStudy() {
       <section className="container-x py-20 md:py-28">
         <div className="grid gap-14 md:grid-cols-12">
           <Reveal className="md:col-span-4">
-            <dl className="rounded-2xl border border-border bg-surface p-6">
+            <dl className="rounded-lg border border-border bg-surface p-6">
               {facts.map(([k, v]) => (
                 <div
                   key={k}
@@ -186,7 +182,7 @@ function CaseStudy() {
               </ul>
             </div>
             {p.testimonial && (
-              <figure className="rounded-2xl bg-brand-soft p-8">
+              <figure className="rounded-lg bg-brand-soft p-8">
                 <blockquote className="text-xl font-medium leading-relaxed">
                   “{p.testimonial.quote}”
                 </blockquote>
@@ -240,7 +236,7 @@ function CaseStudy() {
         <Link
           to="/work/$slug"
           params={{ slug: next.slug }}
-          className="group grid items-center gap-8 rounded-[2rem] border border-border p-6 transition-colors hover:border-brand md:grid-cols-12 md:p-10"
+          className="group grid items-center gap-8 rounded-lg border border-border p-6 transition-colors hover:border-brand md:grid-cols-12 md:p-10"
         >
           <div className="md:col-span-5">
             <p className="eyebrow">Next project</p>

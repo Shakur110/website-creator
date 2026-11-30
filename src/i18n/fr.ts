@@ -392,7 +392,7 @@ export const fr: Dict = {
     sent: "Votre messagerie devrait s'ouvrir avec votre mot prêt. Appuyez sur envoyer et je l'épinglerai au mur.",
   },
   cta: {
-    eyebrow: "// Contact",
+    eyebrow: "Contact",
     title: "Un projet en tête ?",
     titleEm: "Parlons-en.",
     copy: "Réservez un appel gratuit de 15 minutes, ou envoyez-moi un e-mail sur votre entreprise et ce que votre site, votre CRM ou vos automatisations doivent faire.",

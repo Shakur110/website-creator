@@ -16,8 +16,6 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { MobileCta, SiteHeader, SiteFooter } from "../components/site/Chrome";
 import { EmailModalProvider } from "../components/site/contact-actions";
 import { earlyScript } from "../components/site/theme";
-import { BootIntro } from "../components/site/boot";
-import { ScrollProgress, SpotlightTracker } from "../components/site/effects";
 import { LocaleProvider, localeFromPath, LOCALE_META } from "../i18n";
 import { siteGraphLd } from "../lib/seo";
 
@@ -93,7 +91,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { name: "author", content: "Onjoko Tunde" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
-      { name: "theme-color", content: "#2351de" },
+      { name: "theme-color", content: "#0f0f0e" },
       { property: "og:title", content: "Onjoko Tunde — Website Developer & AI Expert" },
       {
         property: "og:description",
@@ -118,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap",
       },
     ],
   }),
@@ -153,9 +151,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <LocaleProvider locale={locale}>
         <EmailModalProvider>
-          <BootIntro />
-          <ScrollProgress />
-          <SpotlightTracker />
           {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
           <SiteHeader />
           <main>
