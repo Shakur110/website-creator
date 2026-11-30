@@ -536,6 +536,222 @@ export const automationCases: AutomationCase[] = [
       },
     ],
   },
+  {
+    slug: "automated-lead-capture-and-management",
+    number: "05",
+    client: "Automated Lead Capture & Management",
+    industry: "Solution blueprint for service businesses",
+    problem:
+      "Website enquiries sit in an inbox, nobody owns them, and slow replies lose jobs to faster competitors.",
+    status: { label: "Solution concept", tone: "concept" },
+    kind: "Solution concept",
+    tools: [
+      "Website form (WordPress, Wix or Shopify)",
+      "CRM (HubSpot, GoHighLevel or Zoho)",
+      "Make or n8n",
+      "Email & SMS automation",
+      "Calendly",
+    ],
+    background: [
+      "Most service businesses I work with (clinics, consultancies, cleaning and home-service companies) get enquiries through a website contact form that sends an email to a shared inbox.",
+      "This is the lead system I design for that situation: a blueprint I adapt to each business's CRM, team and booking process. It is presented here as a concept, not as a single client project.",
+    ],
+    challenge: [
+      "Enquiries arrive as emails, so there is no single list of leads and no record of who replied or when.",
+      "When several people share the inbox, it is unclear who owns each enquiry, and some never get a reply.",
+      "Follow-up depends on someone remembering, so leads that do not book straight away are forgotten.",
+    ],
+    strategy: [
+      "Every form submission creates a contact and a deal in the CRM automatically, tagged with the service and the page it came from.",
+      "Assignment rules give each new lead an owner (by service, location or rotation) and notify that person immediately by email or SMS.",
+      "The lead gets an instant reply, then a short follow-up sequence that stops as soon as they book or reply.",
+    ],
+    architecture: [
+      {
+        title: "Enquiry to booked call",
+        steps: [
+          {
+            label: "Website form",
+            tool: "WordPress · Wix · Shopify",
+            detail: "Visitor submits an enquiry; hidden fields record the page and source.",
+            status: "concept",
+          },
+          {
+            label: "CRM record",
+            tool: "HubSpot · GoHighLevel · Zoho",
+            detail: "Contact and deal created in the pipeline, tagged by service.",
+            status: "concept",
+          },
+          {
+            label: "Lead assignment",
+            tool: "CRM rules or Make",
+            detail: "Owner set by service, location or round-robin.",
+            status: "concept",
+          },
+          {
+            label: "Notification",
+            tool: "Email · SMS",
+            detail: "Owner alerted instantly with the lead's details and a link to the record.",
+            status: "concept",
+          },
+          {
+            label: "Follow-up",
+            tool: "Email & SMS sequence",
+            detail:
+              "Instant reply, then reminders with a booking link until the lead books or replies.",
+            status: "concept",
+          },
+        ],
+      },
+    ],
+    implementation: [
+      {
+        title: "Capture",
+        status: "concept",
+        items: [
+          "Form fields mapped to CRM properties",
+          "Source, landing page and service captured automatically",
+          "Spam protection and duplicate-contact checks",
+        ],
+      },
+      {
+        title: "Pipeline & ownership",
+        status: "concept",
+        items: [
+          "Pipeline stages: New → Contacted → Booked → Won / Lost",
+          "Assignment by service, location or round-robin",
+          "Instant owner notification by email or SMS",
+        ],
+      },
+      {
+        title: "Follow-up",
+        status: "concept",
+        items: [
+          "Instant acknowledgement to the lead",
+          "Short reminder sequence with a booking link",
+          "Sequence stops automatically when the lead books or replies",
+          "Weekly summary of new leads by source and stage",
+        ],
+      },
+    ],
+    outcome: [
+      {
+        text: "A reusable blueprint for turning website enquiries into tracked, owned, followed-up leads.",
+        status: "concept",
+      },
+      {
+        text: "Built for each client on the CRM they already use; parts of it run in the delivered projects above.",
+        status: "concept",
+      },
+    ],
+  },
+  {
+    slug: "client-onboarding-automation",
+    number: "06",
+    client: "Client Onboarding Automation",
+    industry: "Solution blueprint for service businesses",
+    problem:
+      "New clients wait for the welcome email, paperwork gets chased by hand and nobody can see where each onboarding stands.",
+    status: { label: "Solution concept", tone: "concept" },
+    kind: "Solution concept",
+    tools: [
+      "CRM (HubSpot, GoHighLevel or Zoho)",
+      "Onboarding form",
+      "Make or n8n",
+      "Task management",
+      "Email automation",
+    ],
+    background: [
+      "After a client signs or pays, small service businesses usually onboard them by hand: a welcome email, a form or questionnaire, and a list of internal tasks.",
+      "This is the onboarding system I design for that stage, adapted to each business's tools. It is presented here as a concept, not as a single client project.",
+    ],
+    challenge: [
+      "Welcome emails and forms go out late or inconsistently, depending on who is busy.",
+      "Information the team needs arrives in scattered emails, so work starts late.",
+      "There is no shared view of which clients are waiting on what.",
+    ],
+    strategy: [
+      "Marking a deal as won (or a payment arriving) starts onboarding automatically.",
+      "The client gets a welcome email with an onboarding form; their answers update the CRM record.",
+      "Internal tasks are created for the team with due dates, and the client's onboarding status moves forward as each step completes.",
+    ],
+    architecture: [
+      {
+        title: "New client to active client",
+        steps: [
+          {
+            label: "New customer",
+            tool: "CRM deal won · payment",
+            detail: "A won deal or a successful payment starts onboarding.",
+            status: "concept",
+          },
+          {
+            label: "Welcome email",
+            tool: "Email automation",
+            detail: "Personal welcome with what happens next and the onboarding form link.",
+            status: "concept",
+          },
+          {
+            label: "Onboarding form",
+            tool: "Form → CRM",
+            detail: "Client details and requirements saved to their CRM record.",
+            status: "concept",
+          },
+          {
+            label: "Task creation",
+            tool: "Make · task manager",
+            detail: "Internal tasks created and assigned with due dates.",
+            status: "concept",
+          },
+          {
+            label: "Status tracking",
+            tool: "CRM pipeline",
+            detail:
+              "Onboarding stage updates as each step completes; reminders if the form is not returned.",
+            status: "concept",
+          },
+        ],
+      },
+    ],
+    implementation: [
+      {
+        title: "Client side",
+        status: "concept",
+        items: [
+          "Welcome email sent within minutes of signing or paying",
+          "Onboarding form with the questions the team actually needs",
+          "Automatic reminder if the form is not completed",
+        ],
+      },
+      {
+        title: "Team side",
+        status: "concept",
+        items: [
+          "Tasks created from a checklist template per service",
+          "Owner and due dates assigned automatically",
+          "Notification when the client completes the form",
+        ],
+      },
+      {
+        title: "Tracking",
+        status: "concept",
+        items: [
+          "Onboarding stages: Welcome sent → Form received → In setup → Active",
+          "One view of every client and what they are waiting on",
+        ],
+      },
+    ],
+    outcome: [
+      {
+        text: "A reusable blueprint so every new client gets the same prompt, complete onboarding.",
+        status: "concept",
+      },
+      {
+        text: "Adapted for each client on the CRM and task tools they already use.",
+        status: "concept",
+      },
+    ],
+  },
 ];
 
 export const getAutomationCase = (slug: string) => automationCases.find((c) => c.slug === slug);
