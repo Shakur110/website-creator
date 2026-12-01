@@ -276,6 +276,8 @@ export const de: Dict = {
       intro:
         "{n} Highlights aus über {total} Websites für Kliniken, Beratungen, Akademien, Hersteller und Dienstleister.",
       seeAll: "Alle Projekte ansehen",
+      caseStudy: "Fallstudie ansehen",
+      visit: "Website ansehen",
     },
     process: {
       eyebrow: "So arbeite ich",
@@ -404,5 +406,15 @@ export const de: Dict = {
     titleEm: "Lassen Sie uns reden.",
     copy: "Buchen Sie ein kostenloses 15-Minuten-Gespräch oder schreiben Sie mir, was Ihre Website, Ihr CRM oder Ihre Automationen leisten sollen.",
   },
-  testimonials: { eyebrow: "Kundenstimmen", title: "Was Kunden", titleEm: "sagen." },
+  testimonials: {
+    eyebrow: "Kundenstimmen",
+    title: "Was Kunden",
+    titleEm: "sagen.",
+    chatTitle: "Zufriedene Kunden",
+    reviews: "{n} Bewertungen",
+    next: "Ihr Projekt könnte das nächste sein.",
+    chips: ["Ich brauche eine Website", "Website neu gestalten", "CRM einrichten"],
+    placeholder: "Starten Sie Ihr Projekt…",
+    send: "Senden",
+  },
 };

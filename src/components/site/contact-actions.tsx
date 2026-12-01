@@ -12,18 +12,22 @@ import {
 import { contactLinks } from "@/lib/projects";
 import { useT } from "@/i18n";
 
-const ModalContext = createContext<{ open: () => void }>({ open: () => {} });
+const ModalContext = createContext<{ open: (prefill?: string) => void }>({ open: () => {} });
 
 /** Opens the "Send an email" popup from anywhere on the site. */
 export const useEmailModal = () => useContext(ModalContext);
 
 export function EmailModalProvider({ children }: { children: ReactNode }) {
   const [isOpen, setOpen] = useState(false);
-  const open = useCallback(() => setOpen(true), []);
+  const [prefill, setPrefill] = useState<string | undefined>();
+  const open = useCallback((text?: string) => {
+    setPrefill(typeof text === "string" ? text : undefined);
+    setOpen(true);
+  }, []);
   return (
     <ModalContext.Provider value={{ open }}>
       {children}
-      {isOpen && <EmailModal onClose={() => setOpen(false)} />}
+      {isOpen && <EmailModal prefill={prefill} onClose={() => setOpen(false)} />}
     </ModalContext.Provider>
   );
 }
@@ -55,14 +59,14 @@ export function EmailButton({
   const t = useT();
   const { open } = useEmailModal();
   return (
-    <button type="button" onClick={open} className={className}>
+    <button type="button" onClick={() => open()} className={className}>
       <Mail className="h-4 w-4" />
       {label ?? t.header.sendEmail}
     </button>
   );
 }
 
-function EmailModal({ onClose }: { onClose: () => void }) {
+function EmailModal({ onClose, prefill }: { onClose: () => void; prefill?: string | undefined }) {
   const m = useT().modal;
   const [errors, setErrors] = useState<Partial<Record<"name" | "email" | "details", string>>>({});
   const [sent, setSent] = useState(false);
@@ -255,6 +259,7 @@ function EmailModal({ onClose }: { onClose: () => void }) {
                 id="m-details"
                 name="details"
                 rows={4}
+                defaultValue={prefill}
                 placeholder={m.detailsPlaceholder}
                 className={`${field} resize-none`}
                 aria-invalid={!!errors.details}

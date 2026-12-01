@@ -189,6 +189,8 @@ export const en = {
       intro:
         "{n} highlights from {total} websites I've built for clinics, consultancies, academies, manufacturers and service companies.",
       seeAll: "See all work",
+      caseStudy: "View case study",
+      visit: "Visit site",
     },
     process: {
       eyebrow: "How I work",
@@ -278,7 +280,17 @@ export const en = {
     titleEm: "Let's talk.",
     copy: "Book a free 15-minute call, or send me an email about your business and what your website, CRM or automations need to do.",
   },
-  testimonials: { eyebrow: "Testimonials", title: "What clients", titleEm: "say." },
+  testimonials: {
+    eyebrow: "Testimonials",
+    title: "What clients",
+    titleEm: "say.",
+    chatTitle: "Happy clients",
+    reviews: "{n} reviews",
+    next: "Your project could be next.",
+    chips: ["I need a website", "Redesign my site", "Set up my CRM"],
+    placeholder: "Start your project with me…",
+    send: "Send",
+  },
 };
 
 export type Dict = typeof en;

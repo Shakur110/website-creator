@@ -18,9 +18,9 @@ import {
   Target,
   Workflow,
 } from "lucide-react";
-import { CtaBand, ProjectCard, Reveal, SectionHead } from "@/components/site/parts";
+import { CtaBand, Reveal, SectionHead } from "@/components/site/parts";
 import { PostCard } from "@/components/site/blog";
-import { Testimonials } from "@/components/site/testimonials";
+import { ChatTestimonials, RibbonMarquee, StackedWork } from "@/components/site/showcase";
 import {
   AvailabilityBadge,
   CountUp,
@@ -41,6 +41,7 @@ import {
   projects,
   services,
   siteStats,
+  toolGroups,
 } from "@/lib/projects";
 import { publishedPosts } from "@/lib/posts";
 import { fmt, useLocale, useT } from "@/i18n";
@@ -55,7 +56,6 @@ export function HomePage() {
   const h = t.home;
   const locale = useLocale();
   const hero = (featuredProjects.find((p) => p.slug === "thrive-wm") ?? featuredProjects[0])!;
-  const grid = featuredProjects.filter((p) => p.slug !== hero.slug).slice(0, 4);
   const latestPosts = publishedPosts().slice(0, 3);
   const stats: [string, string][] = [
     [siteStats.websites, h.about.stats[0]!],
@@ -332,8 +332,13 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Featured work */}
-      <section className="py-24 md:py-32">
+      <RibbonMarquee
+        top={h.heroServices}
+        bottom={toolGroups.flatMap((g) => g.items).filter((x) => x.length < 22)}
+      />
+
+      {/* Featured work: cards stack on top of each other as you scroll */}
+      <section id="work" className="scroll-mt-24 pb-24 pt-8 md:pb-32">
         <div className="container-x">
           <SectionHead
             eyebrow={h.work.eyebrow}
@@ -342,15 +347,9 @@ export function HomePage() {
                 {h.work.title} <em>{h.work.titleEm}</em>
               </>
             }
-            intro={fmt(h.work.intro, { n: projects.length, total: siteStats.websites })}
+            intro={fmt(h.work.intro, { n: featuredProjects.length, total: siteStats.websites })}
           />
-          <div className="mt-14 grid gap-x-10 gap-y-16 md:grid-cols-2">
-            {grid.map((p, i) => (
-              <Reveal key={p.slug} delay={(i % 2) * 80}>
-                <ProjectCard project={p} />
-              </Reveal>
-            ))}
-          </div>
+          <StackedWork projects={featuredProjects} />
           <div className="mt-16 flex justify-center">
             <Link to="/work" className="group btn btn-outline">
               {h.work.seeAll}
@@ -360,7 +359,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <Testimonials />
+      <ChatTestimonials />
 
       {/* Process */}
       <section id="process" className="dark band-dark scroll-mt-24 py-24 md:py-32">

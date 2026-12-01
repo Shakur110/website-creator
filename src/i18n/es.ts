@@ -276,6 +276,8 @@ export const es: Dict = {
       intro:
         "{n} proyectos destacados de más de {total} sitios que he creado para clínicas, consultoras, academias, fabricantes y empresas de servicios.",
       seeAll: "Ver todos los proyectos",
+      caseStudy: "Ver caso de estudio",
+      visit: "Ver sitio",
     },
     process: {
       eyebrow: "Cómo trabajo",
@@ -404,5 +406,15 @@ export const es: Dict = {
     titleEm: "Hablemos.",
     copy: "Agenda una llamada gratuita de 15 minutos o envíame un email sobre tu negocio y lo que necesitan hacer tu sitio, tu CRM o tus automatizaciones.",
   },
-  testimonials: { eyebrow: "Testimonios", title: "Lo que dicen", titleEm: "los clientes." },
+  testimonials: {
+    eyebrow: "Testimonios",
+    title: "Lo que dicen",
+    titleEm: "los clientes.",
+    chatTitle: "Clientes felices",
+    reviews: "{n} reseñas",
+    next: "Tu proyecto podría ser el próximo.",
+    chips: ["Necesito un sitio web", "Rediseñar mi sitio", "Configurar mi CRM"],
+    placeholder: "Empecemos tu proyecto…",
+    send: "Enviar",
+  },
 };
