@@ -9,13 +9,13 @@ import { absUrl, breadcrumbLd, canonicalLink, PERSON_ID, shareTags } from "@/lib
 export const Route = createFileRoute("/work/")({
   head: () => ({
     meta: [
-      { title: "Work — Website Projects by Onjoko Tunde" },
+      { title: "Work — Website Projects by Onjoko Shakur" },
       {
         name: "description",
         content:
           "Featured projects from 100+ websites built since 2021 across healthcare, consulting, education, manufacturing, services and more.",
       },
-      { property: "og:title", content: "Selected Work — Onjoko Tunde" },
+      { property: "og:title", content: "Selected Work — Onjoko Shakur" },
       {
         property: "og:description",
         content: "A portfolio of business, healthcare, education and specialist service websites.",
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/work/")({
       { name: "twitter:card", content: "summary_large_image" },
       ...shareTags(
         "/work",
-        "Selected Work — Onjoko Tunde",
+        "Selected Work — Onjoko Shakur",
         "A portfolio of business, healthcare, education and specialist service websites.",
       ),
     ],
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/work/")({
           "@graph": [
             {
               "@type": "CollectionPage",
-              name: "Website projects by Onjoko Tunde",
+              name: "Website projects by Onjoko Shakur",
               url: absUrl("/work"),
               author: { "@id": PERSON_ID },
               mainEntity: {

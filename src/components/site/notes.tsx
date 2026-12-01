@@ -75,7 +75,7 @@ export function NotesWall() {
     "w-full rounded-xl border border-border bg-card px-4 py-3 text-sm outline-none transition-colors focus:border-brand";
 
   return (
-    <section className="py-24 md:py-32" aria-labelledby="notes-title">
+    <section className="dark band-dark py-24 md:py-32" aria-labelledby="notes-title">
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <p className="eyebrow">{n.eyebrow}</p>

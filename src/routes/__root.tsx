@@ -85,16 +85,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Onjoko Tunde — Website Developer & AI Expert" },
+      { title: "Onjoko Shakur — Website Developer & AI Expert" },
       {
         name: "description",
         content:
           "Website developer and AI expert: websites, CRM automation and AI tools for growing businesses.",
       },
-      { name: "author", content: "Onjoko Tunde" },
+      { name: "author", content: "Onjoko Shakur" },
       { name: "robots", content: "index, follow, max-image-preview:large, max-snippet:-1" },
       { name: "theme-color", content: "#2351de" },
-      { property: "og:title", content: "Onjoko Tunde — Website Developer & AI Expert" },
+      { property: "og:title", content: "Onjoko Shakur — Website Developer & AI Expert" },
       {
         property: "og:description",
         content:

@@ -18,11 +18,11 @@ export const Route = createFileRoute("/automation/$slug")({
     if (!c)
       return {
         meta: [
-          { title: "Case study not found — Onjoko Tunde" },
+          { title: "Case study not found — Onjoko Shakur" },
           { name: "robots", content: "noindex" },
         ],
       };
-    const title = `${c.client} — ${c.kind === "Solution concept" ? "Automation Concept" : "CRM & Automation Case Study"} | Onjoko Tunde`;
+    const title = `${c.client} — ${c.kind === "Solution concept" ? "Automation Concept" : "CRM & Automation Case Study"} | Onjoko Shakur`;
     const path = `/automation/${c.slug}`;
     return {
       meta: [

@@ -4,7 +4,7 @@ import { AutomationCard, StatusLegend } from "@/components/site/automation";
 import { automationCases } from "@/lib/automations";
 import { absUrl, breadcrumbLd, canonicalLink, PERSON_ID, shareTags } from "@/lib/seo";
 
-const TITLE = "CRM & Automation Case Studies — Onjoko Tunde";
+const TITLE = "CRM & Automation Case Studies — Onjoko Shakur";
 const DESC =
   "Real business problems and the CRM, email, payment and AI automations I built to solve them, with every step labelled built, planned or concept.";
 

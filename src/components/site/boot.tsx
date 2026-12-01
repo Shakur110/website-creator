@@ -163,7 +163,7 @@ export function BootIntro() {
       <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col justify-center px-6 md:px-10">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-sky">{t.boot.welcome}</p>
         <h1 className="mt-3 text-5xl font-extrabold tracking-[-0.04em] sm:text-7xl md:text-8xl">
-          ONJOKO TUNDE
+          ONJOKO SHAKUR
         </h1>
         <div className="mt-10 rounded-2xl border border-white/15 bg-white/[0.04] p-4 font-mono text-[12px] backdrop-blur md:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3 text-white/70">

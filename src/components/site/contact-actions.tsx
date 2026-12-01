@@ -151,7 +151,7 @@ function EmailModal({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="email-modal-title"
-        className="animate-rise max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-[1.75rem] border border-border bg-card p-6 shadow-2xl sm:rounded-[1.75rem] md:p-8"
+        className="dark animate-rise max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-[1.75rem] border border-border bg-card text-foreground p-6 shadow-2xl sm:rounded-[1.75rem] md:p-8"
       >
         <div className="flex items-start justify-between gap-6">
           <div>

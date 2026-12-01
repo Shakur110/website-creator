@@ -144,8 +144,16 @@ export function SiteHeader() {
   const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  // Switch the header to the dark palette while it sits over a dark brand band.
+  const [overDark, setOverDark] = useState(false);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 20);
+    const on = () => {
+      setScrolled(window.scrollY > 20);
+      const below = document
+        .elementsFromPoint(window.innerWidth / 2, 70)
+        .find((el) => !el.closest("header"));
+      setOverDark(!!below?.closest(".band-dark"));
+    };
     on();
     window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
@@ -157,6 +165,8 @@ export function SiteHeader() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        overDark && !open ? "dark text-foreground" : ""
+      } ${
         scrolled || open
           ? "border-b border-border bg-background/85 backdrop-blur-md"
           : "border-b border-transparent"
@@ -231,7 +241,7 @@ export function SiteFooter() {
   ].filter((s) => s.href);
 
   return (
-    <footer className="border-t border-border bg-surface">
+    <footer className="dark band-dark border-t border-border">
       <div
         className="marquee overflow-hidden border-b border-border py-4 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]"
         aria-label="Skills"
@@ -291,7 +301,7 @@ export function SiteFooter() {
       </div>
       <div className="container-x flex flex-wrap items-center justify-between gap-4 border-t border-border py-6 font-mono text-xs text-muted-foreground">
         <p>
-          © {new Date().getFullYear()} Onjoko Tunde · {t.footer.role}
+          © {new Date().getFullYear()} Onjoko Shakur · {t.footer.role}
         </p>
         <button
           type="button"
@@ -336,9 +346,9 @@ function Logo() {
         aria-hidden
         className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand text-sm font-bold text-white"
       >
-        OT
+        OS
       </span>
-      <span className="whitespace-nowrap text-[15px] font-bold tracking-tight">Onjoko Tunde</span>
+      <span className="whitespace-nowrap text-[15px] font-bold tracking-tight">Onjoko Shakur</span>
     </span>
   );
 }

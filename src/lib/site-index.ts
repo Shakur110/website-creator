@@ -57,13 +57,13 @@ ${body}
 export function llmsTxt() {
   const posts = publishedPosts();
   const platforms = toolGroups[0]?.items.join(", ") ?? "";
-  return `# Onjoko Tunde — Website Developer & AI Expert
+  return `# Onjoko Shakur — Website Developer & AI Expert
 
-> Onjoko Tunde is a freelance website developer and AI expert who has built ${siteStats.websites} websites since ${siteStats.since}. He builds WordPress, Elementor, Shopify and Wix websites and connects them to CRM automations and AI tools, so every lead is captured, followed up and booked. He works remotely from Lagos, Nigeria (GMT+1) with businesses in the United States, United Kingdom, Canada and Australia.
+> Onjoko Shakur is a freelance website developer and AI expert who has built ${siteStats.websites} websites since ${siteStats.since}. He builds WordPress, Elementor, Shopify and Wix websites and connects them to CRM automations and AI tools, so every lead is captured, followed up and booked. He works remotely from Lagos, Nigeria (GMT+1) with businesses in the United States, United Kingdom, Canada and Australia.
 
 ## Key facts
 
-- Name: Onjoko Tunde
+- Name: Onjoko Shakur
 - Role: Website developer and AI expert (websites, Shopify, CRM automation, AI tools)
 - Experience: ${siteStats.websites} websites delivered since ${siteStats.since}
 - Platforms: ${platforms}

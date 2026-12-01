@@ -99,7 +99,7 @@ export const de: Dict = {
     soundHint: "Am besten mit Ton",
   },
   home: {
-    title: "Onjoko Tunde — Webentwickler & KI-Experte",
+    title: "Onjoko Shakur — Webentwickler & KI-Experte",
     description:
       "Webentwickler und KI-Experte. Über 100 Websites seit 2021. Ich baue Websites mit WordPress, Elementor, Shopify und Wix und verbinde sie mit CRM-Automatisierungen und KI-Tools – für Unternehmen in den USA, Großbritannien, Kanada und Australien.",
     welcome: "Willkommen bei",
@@ -134,7 +134,7 @@ export const de: Dict = {
       eyebrow: "Über mich",
       title: "Webentwickler",
       titleEm: "und KI-Experte.",
-      p1: "Ich bin Onjoko Tunde, Webentwickler und KI-Experte. Seit 2021 habe ich über 100 Websites gebaut – für Therapiepraxen und Zahnkliniken ebenso wie für Hersteller und maritime Beratungen.",
+      p1: "Ich bin Onjoko Shakur, Webentwickler und KI-Experte. Seit 2021 habe ich über 100 Websites gebaut – für Therapiepraxen und Zahnkliniken ebenso wie für Hersteller und maritime Beratungen.",
       p2: "Die Website ist nur die halbe Arbeit. Anfragen gehen oft im Posteingang verloren, deshalb richte ich auch CRMs, automatische Nachfassaktionen und Buchungen, KI-Chatassistenten und KI-Workflows ein – damit der ganze Weg vom ersten Besuch bis zum zahlenden Kunden von selbst läuft.",
       location: "Lagos, Nigeria",
       remote: "Remote · US, UK, CA, AU",

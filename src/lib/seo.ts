@@ -18,7 +18,7 @@ export const canonicalLink = (path: string) => ({ rel: "canonical", href: absUrl
 
 export const shareTags = (path: string, title: string, description: string) => [
   { property: "og:url", content: absUrl(path) },
-  { property: "og:site_name", content: "Onjoko Tunde" },
+  { property: "og:site_name", content: "Onjoko Shakur" },
   { property: "og:image", content: OG_IMAGE },
   { property: "og:image:width", content: "1200" },
   { property: "og:image:height", content: "630" },
@@ -26,7 +26,7 @@ export const shareTags = (path: string, title: string, description: string) => [
   {
     property: "og:image:alt",
     content:
-      "Onjoko Tunde, website developer and AI expert: websites & AI automations that turn visitors into clients.",
+      "Onjoko Shakur, website developer and AI expert: websites & AI automations that turn visitors into clients.",
   },
   { name: "twitter:title", content: title },
   { name: "twitter:description", content: description },
@@ -117,8 +117,8 @@ export const siteGraphLd = () => ({
     {
       "@type": "Person",
       "@id": PERSON_ID,
-      name: "Onjoko Tunde",
-      alternateName: "Onjoko Shakur",
+      name: "Onjoko Shakur",
+      alternateName: "Onjoko Tunde",
       jobTitle: "Website Developer & AI Expert",
       description: `Freelance website developer and AI expert. ${siteStats.websites} websites since ${siteStats.since}; WordPress, Shopify and Wix websites connected to CRM automation and AI tools.`,
       url: absUrl("/"),
@@ -147,7 +147,7 @@ export const siteGraphLd = () => ({
     {
       "@type": "ProfessionalService",
       "@id": BUSINESS_ID,
-      name: "Onjoko Tunde — Website Developer & AI Expert",
+      name: "Onjoko Shakur — Website Developer & AI Expert",
       url: absUrl("/"),
       image: OG_IMAGE,
       logo: absUrl("/favicon.ico"),
@@ -190,7 +190,7 @@ export const siteGraphLd = () => ({
       "@type": "WebSite",
       "@id": WEBSITE_ID,
       url: absUrl("/"),
-      name: "Onjoko Tunde",
+      name: "Onjoko Shakur",
       description:
         "Website developer and AI expert: websites, Shopify, CRM automation and AI tools.",
       inLanguage: LOCALES.map((l) => LOCALE_META[l].hreflang),

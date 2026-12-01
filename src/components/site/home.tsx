@@ -68,7 +68,7 @@ export function HomePage() {
     <>
       <JourneyRail />
       {/* Hero */}
-      <section id="top" className="relative overflow-hidden">
+      <section id="top" className="dark band-dark relative overflow-hidden">
         <div className="container-x relative pt-24 md:pt-28">
           <p className="animate-rise font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
             {h.welcome} <span className="text-brand-ink">onjoko.os</span>
@@ -156,13 +156,13 @@ export function HomePage() {
                 <div className="aspect-[4/5] overflow-hidden rounded-[1.75rem] border border-border frame">
                   <img
                     src={portrait}
-                    alt="Onjoko Tunde"
+                    alt="Onjoko Shakur"
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
                 </div>
                 <p className="absolute -bottom-4 left-5 rounded-full border border-border bg-card px-4 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground shadow-lg">
-                  <span className="text-emerald-400">●</span> Onjoko Tunde · {h.about.since}
+                  <span className="text-emerald-400">●</span> Onjoko Shakur · {h.about.since}
                 </p>
               </div>
             </Reveal>
@@ -217,62 +217,66 @@ export function HomePage() {
       </section>
 
       {/* Services */}
-      <section id="services" className="container-x scroll-mt-24 pb-24 md:pb-32">
-        <SectionHead
-          eyebrow={h.services.eyebrow}
-          title={
-            <>
-              {h.services.title} <em>{h.services.titleEm}</em>
-            </>
-          }
-          intro={h.services.intro}
-        />
-        <div className="mt-12 grid items-start gap-4 md:grid-cols-2">
-          {services.map((base, i) => {
-            const s = { ...base, ...h.services.items[i] };
-            const Icon = serviceIcons[i] ?? LayoutTemplate;
-            return (
-              <Reveal key={s.n} delay={(i % 2) * 60}>
-                <details className="spotlight group rounded-2xl border border-border bg-card transition-colors open:border-brand-ink/50 hover:border-brand-ink/40">
-                  <summary className="flex cursor-pointer list-none items-start gap-5 p-6 md:p-7 [&::-webkit-details-marker]:hidden">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-ink">
-                      <Icon className="h-5 w-5" />
-                    </span>
-                    <span className="flex-1">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                        {s.n}
+      <section id="services" className="dark band-dark scroll-mt-24 py-24 md:py-32">
+        <div className="container-x">
+          <SectionHead
+            eyebrow={h.services.eyebrow}
+            title={
+              <>
+                {h.services.title} <em>{h.services.titleEm}</em>
+              </>
+            }
+            intro={h.services.intro}
+          />
+          <div className="mt-12 grid items-start gap-4 md:grid-cols-2">
+            {services.map((base, i) => {
+              const s = { ...base, ...h.services.items[i] };
+              const Icon = serviceIcons[i] ?? LayoutTemplate;
+              return (
+                <Reveal key={s.n} delay={(i % 2) * 60}>
+                  <details className="spotlight group rounded-2xl border border-border bg-card transition-colors open:border-brand-ink/50 hover:border-brand-ink/40">
+                    <summary className="flex cursor-pointer list-none items-start gap-5 p-6 md:p-7 [&::-webkit-details-marker]:hidden">
+                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand-ink">
+                        <Icon className="h-5 w-5" />
                       </span>
-                      <span className="mt-1 block text-xl font-bold tracking-tight">{s.title}</span>
-                      <span className="mt-2 block leading-relaxed text-muted-foreground">
-                        {s.short}
+                      <span className="flex-1">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+                          {s.n}
+                        </span>
+                        <span className="mt-1 block text-xl font-bold tracking-tight">
+                          {s.title}
+                        </span>
+                        <span className="mt-2 block leading-relaxed text-muted-foreground">
+                          {s.short}
+                        </span>
                       </span>
-                    </span>
-                    <Plus className="mt-1 h-5 w-5 shrink-0 text-brand-ink transition-transform duration-300 group-open:rotate-45" />
-                  </summary>
-                  <div className="border-t border-border px-6 pb-6 pt-5 md:px-7">
-                    <p className="leading-relaxed text-muted-foreground">{s.description}</p>
-                    <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
-                      {s.includes.map((x) => (
-                        <li key={x} className="flex gap-2.5 text-sm">
-                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-ink" />
-                          {x}
-                        </li>
-                      ))}
-                    </ul>
-                    <a
-                      href={contactLinks.calendly}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink hover:underline"
-                    >
-                      <CalendarDays className="h-4 w-4" /> {h.services.bookAbout}
-                      <ArrowRight className="h-4 w-4" />
-                    </a>
-                  </div>
-                </details>
-              </Reveal>
-            );
-          })}
+                      <Plus className="mt-1 h-5 w-5 shrink-0 text-brand-ink transition-transform duration-300 group-open:rotate-45" />
+                    </summary>
+                    <div className="border-t border-border px-6 pb-6 pt-5 md:px-7">
+                      <p className="leading-relaxed text-muted-foreground">{s.description}</p>
+                      <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                        {s.includes.map((x) => (
+                          <li key={x} className="flex gap-2.5 text-sm">
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-ink" />
+                            {x}
+                          </li>
+                        ))}
+                      </ul>
+                      <a
+                        href={contactLinks.calendly}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-ink hover:underline"
+                      >
+                        <CalendarDays className="h-4 w-4" /> {h.services.bookAbout}
+                        <ArrowRight className="h-4 w-4" />
+                      </a>
+                    </div>
+                  </details>
+                </Reveal>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -298,31 +302,33 @@ export function HomePage() {
       </section>
 
       {/* CRM & automation case studies */}
-      <section id="automation" className="container-x scroll-mt-24 py-24 md:py-32">
-        <SectionHead
-          eyebrow={h.automation.eyebrow}
-          title={
-            <>
-              {h.automation.title} <em>{h.automation.titleEm}</em>
-            </>
-          }
-          intro={h.automation.intro}
-        />
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
-          {automationCases.map((c, i) => (
-            <Reveal key={c.slug} delay={(i % 2) * 80}>
-              <AutomationCard c={c} />
-            </Reveal>
-          ))}
-        </div>
-        {h.automation.note && (
-          <p className="mt-6 text-center text-sm text-muted-foreground">{h.automation.note}</p>
-        )}
-        <div className="mt-12 flex justify-center">
-          <Link to="/automation" className="group btn btn-outline">
-            {h.automation.seeAll}
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
+      <section id="automation" className="dark band-dark scroll-mt-24 py-24 md:py-32">
+        <div className="container-x">
+          <SectionHead
+            eyebrow={h.automation.eyebrow}
+            title={
+              <>
+                {h.automation.title} <em>{h.automation.titleEm}</em>
+              </>
+            }
+            intro={h.automation.intro}
+          />
+          <div className="mt-14 grid gap-5 md:grid-cols-2">
+            {automationCases.map((c, i) => (
+              <Reveal key={c.slug} delay={(i % 2) * 80}>
+                <AutomationCard c={c} />
+              </Reveal>
+            ))}
+          </div>
+          {h.automation.note && (
+            <p className="mt-6 text-center text-sm text-muted-foreground">{h.automation.note}</p>
+          )}
+          <div className="mt-12 flex justify-center">
+            <Link to="/automation" className="group btn btn-outline">
+              {h.automation.seeAll}
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -357,37 +363,39 @@ export function HomePage() {
       <Testimonials />
 
       {/* Process */}
-      <section id="process" className="container-x scroll-mt-24 py-24 md:py-32">
-        <SectionHead
-          eyebrow={h.process.eyebrow}
-          title={
-            <>
-              {h.process.title} <em>{h.process.titleEm}</em>
-            </>
-          }
-          intro={h.process.intro}
-        />
-        <ol className="relative mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          <span
-            aria-hidden
-            className="absolute left-0 right-0 top-[2.85rem] hidden h-px bg-gradient-to-r from-transparent via-brand-ink/40 to-transparent lg:block"
+      <section id="process" className="dark band-dark scroll-mt-24 py-24 md:py-32">
+        <div className="container-x">
+          <SectionHead
+            eyebrow={h.process.eyebrow}
+            title={
+              <>
+                {h.process.title} <em>{h.process.titleEm}</em>
+              </>
+            }
+            intro={h.process.intro}
           />
-          {h.process.steps.map((step, i) => {
-            const StepIcon = processIcons[i] ?? Rocket;
-            return (
-              <Reveal key={step.title} delay={i * 60} className="h-full">
-                <li className="spotlight relative h-full rounded-2xl border border-border bg-card p-7">
-                  <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-brand-ink/50 bg-background font-mono text-sm text-brand-ink">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <StepIcon className="absolute right-7 top-9 h-5 w-5 text-muted-foreground" />
-                  <h3 className="mt-6 text-xl font-bold tracking-tight">{step.title}</h3>
-                  <p className="mt-3 leading-relaxed text-muted-foreground">{step.text}</p>
-                </li>
-              </Reveal>
-            );
-          })}
-        </ol>
+          <ol className="relative mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            <span
+              aria-hidden
+              className="absolute left-0 right-0 top-[2.85rem] hidden h-px bg-gradient-to-r from-transparent via-brand-ink/40 to-transparent lg:block"
+            />
+            {h.process.steps.map((step, i) => {
+              const StepIcon = processIcons[i] ?? Rocket;
+              return (
+                <Reveal key={step.title} delay={i * 60} className="h-full">
+                  <li className="spotlight relative h-full rounded-2xl border border-border bg-card p-7">
+                    <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-brand-ink/50 bg-background font-mono text-sm text-brand-ink">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <StepIcon className="absolute right-7 top-9 h-5 w-5 text-muted-foreground" />
+                    <h3 className="mt-6 text-xl font-bold tracking-tight">{step.title}</h3>
+                    <p className="mt-3 leading-relaxed text-muted-foreground">{step.text}</p>
+                  </li>
+                </Reveal>
+              );
+            })}
+          </ol>
+        </div>
       </section>
 
       {/* FAQ */}

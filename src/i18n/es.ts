@@ -99,7 +99,7 @@ export const es: Dict = {
     soundHint: "Mejor con sonido",
   },
   home: {
-    title: "Onjoko Tunde — Desarrollador web y experto en IA",
+    title: "Onjoko Shakur — Desarrollador web y experto en IA",
     description:
       "Desarrollador web y experto en IA. Más de 100 sitios desde 2021. Creo sitios en WordPress, Elementor, Shopify y Wix y los conecto con automatizaciones de CRM y herramientas de IA para empresas de Estados Unidos, Reino Unido, Canadá y Australia.",
     welcome: "Bienvenido a",
@@ -134,7 +134,7 @@ export const es: Dict = {
       eyebrow: "Sobre mí",
       title: "Desarrollador web",
       titleEm: "y experto en IA.",
-      p1: "Soy Onjoko Tunde, desarrollador web y experto en IA. Desde 2021 he creado más de 100 sitios para clientes de todo tipo: consultorios de terapia, clínicas dentales, fabricantes y consultoras marítimas.",
+      p1: "Soy Onjoko Shakur, desarrollador web y experto en IA. Desde 2021 he creado más de 100 sitios para clientes de todo tipo: consultorios de terapia, clínicas dentales, fabricantes y consultoras marítimas.",
       p2: "El sitio web es solo la mitad del trabajo. Los contactos suelen perderse en la bandeja de entrada, así que también configuro CRM, seguimiento y reservas automáticas, asistentes de chat con IA y flujos de trabajo con IA, para que todo el recorrido, desde la primera visita hasta el cliente que paga, funcione solo.",
       location: "Lagos, Nigeria",
       remote: "En remoto · US, UK, CA, AU",

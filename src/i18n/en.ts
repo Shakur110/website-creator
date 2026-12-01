@@ -98,7 +98,7 @@ export const en = {
     soundHint: "Best with sound on",
   },
   home: {
-    title: "Onjoko Tunde — Website Developer & AI Expert",
+    title: "Onjoko Shakur — Website Developer & AI Expert",
     description:
       "Website developer and AI expert. 100+ websites since 2021. I build WordPress, Elementor, Shopify and Wix websites and connect them to CRM automations and AI tools for businesses in the US, UK, Canada and Australia.",
     welcome: "Welcome to",
@@ -133,7 +133,7 @@ export const en = {
       eyebrow: "About",
       title: "Website developer",
       titleEm: "and AI expert.",
-      p1: "I'm Onjoko Tunde, a website developer and AI expert. Since 2021 I've built more than 100 websites for clients from therapy practices and dental clinics to manufacturers and maritime consultancies.",
+      p1: "I'm Onjoko Shakur, a website developer and AI expert. Since 2021 I've built more than 100 websites for clients from therapy practices and dental clinics to manufacturers and maritime consultancies.",
       p2: "Websites are only half the job. Leads often get lost in inboxes, so I also set up CRMs, automated follow-up and booking, AI chat assistants and AI workflows, so the whole journey from first visit to paying client runs on its own.",
       location: "Lagos, Nigeria",
       remote: "Remote · US, UK, CA, AU",

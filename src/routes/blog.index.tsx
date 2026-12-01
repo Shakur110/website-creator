@@ -8,13 +8,13 @@ import { breadcrumbLd, canonicalLink, shareTags } from "@/lib/seo";
 export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
-      { title: "Blog — Websites, CRM Automation & AI Tools | Onjoko Tunde" },
+      { title: "Blog — Websites, CRM Automation & AI Tools | Onjoko Shakur" },
       {
         name: "description",
         content:
-          "Practical advice on business websites, CRM automation and AI tools, from website developer and AI expert Onjoko Tunde. New articles every day.",
+          "Practical advice on business websites, CRM automation and AI tools, from website developer and AI expert Onjoko Shakur. New articles every day.",
       },
-      { property: "og:title", content: "Blog — Onjoko Tunde" },
+      { property: "og:title", content: "Blog — Onjoko Shakur" },
       {
         property: "og:description",
         content: "Practical advice on websites, CRM automation and AI tools for business owners.",
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/blog/")({
       { name: "twitter:card", content: "summary_large_image" },
       ...shareTags(
         "/blog",
-        "Blog — Onjoko Tunde",
+        "Blog — Onjoko Shakur",
         "Practical advice on websites, CRM automation and AI tools for business owners.",
       ),
     ],
@@ -37,7 +37,7 @@ export const Route = createFileRoute("/blog/")({
             {
               "@type": "Blog",
               "@id": "https://www.onjokoshakur.com/blog#blog",
-              name: "Onjoko Tunde — Blog",
+              name: "Onjoko Shakur — Blog",
               url: "https://www.onjokoshakur.com/blog",
               inLanguage: "en",
               author: { "@id": "https://www.onjokoshakur.com/#person" },

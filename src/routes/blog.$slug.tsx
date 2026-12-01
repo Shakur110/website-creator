@@ -37,20 +37,20 @@ export const Route = createFileRoute("/blog/$slug")({
     if (!post)
       return {
         meta: [
-          { title: "Article not found — Onjoko Tunde" },
+          { title: "Article not found — Onjoko Shakur" },
           { name: "robots", content: "noindex" },
         ],
       };
     return {
       meta: [
-        { title: `${post.title} | Onjoko Tunde` },
+        { title: `${post.title} | Onjoko Shakur` },
         { name: "description", content: post.excerpt },
         { property: "og:title", content: post.title },
         { property: "og:description", content: post.excerpt },
         { property: "og:type", content: "article" },
         { property: "article:published_time", content: post.date },
         { name: "twitter:card", content: "summary_large_image" },
-        { property: "article:author", content: "Onjoko Tunde" },
+        { property: "article:author", content: "Onjoko Shakur" },
         { property: "article:section", content: post.category },
         ...shareTags(`/blog/${post.slug}`, post.title, post.excerpt),
       ],
@@ -77,7 +77,7 @@ export const Route = createFileRoute("/blog/$slug")({
                 author: {
                   "@id": PERSON_ID,
                   "@type": "Person",
-                  name: "Onjoko Tunde",
+                  name: "Onjoko Shakur",
                   url: absUrl("/"),
                 },
                 publisher: { "@id": PERSON_ID },
@@ -131,7 +131,7 @@ function Article() {
                 OT
               </span>
               <div>
-                <p className="text-sm font-semibold">Onjoko Tunde</p>
+                <p className="text-sm font-semibold">Onjoko Shakur</p>
                 <PostMeta post={post} />
               </div>
             </div>

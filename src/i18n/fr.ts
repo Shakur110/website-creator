@@ -99,7 +99,7 @@ export const fr: Dict = {
     soundHint: "Mieux avec le son",
   },
   home: {
-    title: "Onjoko Tunde — Développeur web & expert en IA",
+    title: "Onjoko Shakur — Développeur web & expert en IA",
     description:
       "Développeur web et expert en IA. Plus de 100 sites depuis 2021. Je crée des sites WordPress, Elementor, Shopify et Wix et je les connecte à des automatisations CRM et à des outils d'IA pour les entreprises aux États-Unis, au Royaume-Uni, au Canada et en Australie.",
     welcome: "Bienvenue sur",
@@ -134,7 +134,7 @@ export const fr: Dict = {
       eyebrow: "À propos",
       title: "Développeur web",
       titleEm: "et expert en IA.",
-      p1: "Je suis Onjoko Tunde, développeur web et expert en IA. Depuis 2021, j'ai créé plus de 100 sites pour des clients très variés : cabinets de thérapie, cliniques dentaires, fabricants, cabinets de conseil maritime…",
+      p1: "Je suis Onjoko Shakur, développeur web et expert en IA. Depuis 2021, j'ai créé plus de 100 sites pour des clients très variés : cabinets de thérapie, cliniques dentaires, fabricants, cabinets de conseil maritime…",
       p2: "Le site n'est que la moitié du travail. Les demandes se perdent souvent dans la boîte mail, alors je mets aussi en place des CRM, des relances et réservations automatiques, des assistants de chat IA et des workflows IA, pour que tout le parcours, de la première visite au client payant, fonctionne tout seul.",
       location: "Lagos, Nigeria",
       remote: "À distance · US, UK, CA, AU",

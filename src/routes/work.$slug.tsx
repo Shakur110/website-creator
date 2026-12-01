@@ -23,13 +23,13 @@ export const Route = createFileRoute("/work/$slug")({
     if (!p)
       return {
         meta: [
-          { title: "Project not found — Onjoko Tunde" },
+          { title: "Project not found — Onjoko Shakur" },
           { name: "robots", content: "noindex" },
         ],
       };
     return {
       meta: [
-        { title: `${p.title} — Case Study by Onjoko Tunde` },
+        { title: `${p.title} — Case Study by Onjoko Shakur` },
         { name: "description", content: summary(p.overview) },
         { property: "og:title", content: `${p.title} — ${p.category}` },
         { property: "og:description", content: summary(p.overview) },

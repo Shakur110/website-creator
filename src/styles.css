@@ -428,3 +428,20 @@
     display: none;
   }
 }
+
+/* Dark brand band: put "dark band-dark" on a section to switch it (and its inputs) to the
+   navy palette while the rest of the page stays light. */
+@utility band-dark {
+  color: var(--foreground);
+  background-color: oklch(0.16 0.06 266);
+  background-image:
+    radial-gradient(50rem 30rem at 90% 0%, oklch(0.5 0.22 265 / 0.35), transparent 70%),
+    radial-gradient(40rem 30rem at 0% 100%, oklch(0.5 0.22 265 / 0.18), transparent 70%),
+    linear-gradient(oklch(1 0 0 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(1 0 0 / 0.035) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    48px 48px,
+    48px 48px;
+}
