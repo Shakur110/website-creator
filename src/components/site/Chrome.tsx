@@ -13,7 +13,6 @@ const nav: { key: NavKey; page?: "/work" | "/blog"; hash?: string }[] = [
   { key: "about", hash: "about" },
   { key: "services", hash: "services" },
   { key: "work", page: "/work" },
-  { key: "process", hash: "process" },
   { key: "faq", hash: "faq" },
   { key: "blog", page: "/blog" },
 ];
@@ -231,7 +230,6 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   const t = useT();
-  const skills = t.footer.skills;
   const links = [
     { label: t.header.email, href: contactLinks.email ? `mailto:${contactLinks.email}` : "" },
     { label: "WhatsApp", href: contactLinks.whatsapp },
@@ -242,23 +240,6 @@ export function SiteFooter() {
 
   return (
     <footer className="dark band-dark border-t border-border">
-      <div
-        className="marquee overflow-hidden border-b border-border py-4 [mask-image:linear-gradient(90deg,transparent,black_8%,black_92%,transparent)]"
-        aria-label="Skills"
-      >
-        <ul className="marquee-track flex w-max gap-8 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-          {[...skills, ...skills].map((s, i) => (
-            <li
-              key={i}
-              aria-hidden={i >= skills.length ? true : undefined}
-              className="flex shrink-0 items-center gap-8"
-            >
-              {s}
-              <span className="text-brand-ink">✦</span>
-            </li>
-          ))}
-        </ul>
-      </div>
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
           <Logo />

@@ -84,7 +84,7 @@ ${faqs.map((f) => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 
 ## Pages
 
-- [Home](${absUrl("/")}): services, about, process, FAQ and contact
+- [Home](${absUrl("/")}): services, about, work, FAQ and contact
 - [Work](${absUrl("/work")}): featured website projects with live links
 - [Automation](${absUrl("/automation")}): CRM and automation case studies
 - [Blog](${absUrl("/blog")}): a new practical article every day

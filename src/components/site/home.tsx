@@ -5,15 +5,11 @@ import {
   Bot,
   CalendarDays,
   Clock,
-  Code2,
   Globe2,
   LayoutTemplate,
   MapPin,
-  MessagesSquare,
-  PenTool,
   Plus,
   RefreshCcw,
-  Rocket,
   ShoppingBag,
   Target,
   Workflow,
@@ -48,8 +44,6 @@ import { fmt, useLocale, useT } from "@/i18n";
 
 /** The one-page home, rendered at "/" (English) and "/fr", "/es", "/de", "/pt". */
 const serviceIcons = [LayoutTemplate, RefreshCcw, ShoppingBag, Target, Workflow, Bot];
-
-const processIcons = [MessagesSquare, PenTool, Code2, Rocket];
 
 export function HomePage() {
   const t = useT();
@@ -204,18 +198,6 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Intro statement */}
-      <section className="container-x py-24 md:py-28">
-        <Reveal className="grid gap-8 md:grid-cols-12 md:items-end">
-          <h2 className="display text-4xl md:col-span-7 md:text-5xl">
-            {h.intro.title} <em>{h.intro.titleEm}</em>
-          </h2>
-          <p className="text-lg leading-relaxed text-muted-foreground md:col-span-5">
-            {h.intro.copy}
-          </p>
-        </Reveal>
-      </section>
-
       {/* Services */}
       <section id="services" className="dark band-dark scroll-mt-24 py-24 md:py-32">
         <div className="container-x">
@@ -360,42 +342,6 @@ export function HomePage() {
       </section>
 
       <ChatTestimonials />
-
-      {/* Process */}
-      <section id="process" className="dark band-dark scroll-mt-24 py-24 md:py-32">
-        <div className="container-x">
-          <SectionHead
-            eyebrow={h.process.eyebrow}
-            title={
-              <>
-                {h.process.title} <em>{h.process.titleEm}</em>
-              </>
-            }
-            intro={h.process.intro}
-          />
-          <ol className="relative mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            <span
-              aria-hidden
-              className="absolute left-0 right-0 top-[2.85rem] hidden h-px bg-gradient-to-r from-transparent via-brand-ink/40 to-transparent lg:block"
-            />
-            {h.process.steps.map((step, i) => {
-              const StepIcon = processIcons[i] ?? Rocket;
-              return (
-                <Reveal key={step.title} delay={i * 60} className="h-full">
-                  <li className="spotlight relative h-full rounded-2xl border border-border bg-card p-7">
-                    <span className="relative z-10 flex h-9 w-9 items-center justify-center rounded-full border border-brand-ink/50 bg-background font-mono text-sm text-brand-ink">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <StepIcon className="absolute right-7 top-9 h-5 w-5 text-muted-foreground" />
-                    <h3 className="mt-6 text-xl font-bold tracking-tight">{step.title}</h3>
-                    <p className="mt-3 leading-relaxed text-muted-foreground">{step.text}</p>
-                  </li>
-                </Reveal>
-              );
-            })}
-          </ol>
-        </div>
-      </section>
 
       {/* FAQ */}
       <section
