@@ -43,6 +43,118 @@ export interface Post {
 
 export const posts: Post[] = [
   {
+    slug: "writing-better-prompts-for-business-tasks-a-simple-framework",
+    title: "Writing better prompts for business tasks: a simple framework",
+    excerpt:
+      "Give the AI a role, a clear task, real context, an example and the format you want, then save the prompts that work as reusable templates.",
+    category: "AI Tools",
+    date: "2026-12-08",
+    body: [
+      {
+        p: 'You open an AI tool, type "write a follow-up email to a customer", and get back something stiff, generic and nothing like how you talk. So you rewrite it yourself and wonder why you bothered.',
+      },
+      {
+        p: "The tool is usually not the problem. The instruction is. AI tools only know what you tell them, and a one-line request leaves them guessing about everything that matters. A few extra sentences, written in a consistent way, make the answers far more useful.",
+      },
+      {
+        p: "Here is the simple framework I use with clients when we set up AI tools for everyday business tasks. It works the same whether you use ChatGPT, Claude, Gemini or the AI built into your email or CRM.",
+      },
+      { h2: "The five parts of a good business prompt" },
+      {
+        p: "I think of a prompt as a short brief, the kind you would give a new assistant on their first day. It has five parts:",
+      },
+      {
+        ol: [
+          '**Role.** Tell it who to be. "You are the office manager at a small plumbing company" gives very different answers from no role at all.',
+          '**Task.** Say exactly what you want done, in one or two sentences. "Write a polite reminder to a customer whose invoice is 14 days overdue."',
+          "**Context.** Give the facts it cannot know: who the customer is, what happened, your prices or policies, anything it must not say.",
+          "**Example.** Paste a message you have written before that sounds like you, or describe the tone: friendly, short, no exclamation marks.",
+          "**Format.** Say what the output should look like: under 120 words, a subject line plus body, three bullet points, a table with two columns.",
+        ],
+      },
+      {
+        p: "You will not need all five every time. But when an answer misses the mark, one of these is almost always what was missing.",
+      },
+      { h2: "A before and after" },
+      {
+        p: 'Here is a weak prompt for a made-up cleaning business: "Write a reply to a customer who wants a quote."',
+      },
+      { p: "And here is the same request using the framework:" },
+      {
+        p: '"You are the owner of a small home cleaning business. Write a reply to a new enquiry from someone asking for a quote for a one-off deep clean of a three-bedroom house. We don\'t quote without seeing the home, so invite them to book a free 15-minute video walkthrough using our booking link. Keep it warm and plain, like this previous email of mine: [paste email]. Under 100 words, with a short subject line."',
+      },
+      {
+        p: "The second version takes thirty seconds longer to write. The answer usually needs a light edit instead of a full rewrite, which is where the real time saving comes from.",
+      },
+      { h2: "Context is where most of the value is" },
+      {
+        p: "If you only improve one thing, improve the context. AI tools are good at writing. They are bad at guessing your business rules. Things worth including:",
+      },
+      {
+        ul: [
+          "What you sell and who you sell it to, in one line.",
+          "The facts of this specific situation.",
+          "Policies that must be respected, such as deposits, cancellation terms or service areas.",
+          "Words or claims to avoid, for example promising a delivery date you cannot guarantee.",
+          "What the reader should do next, such as book, reply or pay.",
+        ],
+      },
+      {
+        p: "One caution: keep sensitive details out. Don't paste full customer records, payment details or anything private into a tool unless you know how that tool stores and uses your data. Use first names or placeholders instead and fill in the specifics yourself afterwards.",
+      },
+      { h2: "Ask for a draft, then refine it" },
+      {
+        p: "Treat the first answer as a draft, not a final product. Short follow-up instructions work well:",
+      },
+      {
+        ul: [
+          '"Make it shorter and less formal."',
+          '"Remove the second paragraph."',
+          '"Give me three options for the subject line."',
+          '"Rewrite it for someone who has never heard of us."',
+        ],
+      },
+      {
+        p: 'You can also ask the tool to question you first: "Before you write this, ask me any questions you need answered." It is a quick way to spot context you forgot to give.',
+      },
+      {
+        p: "And always read the result before it goes out. AI tools can state things confidently that are simply wrong, such as a price, a date or a policy. You are still the one signing the email.",
+      },
+      { h2: "Turn good prompts into templates" },
+      {
+        p: "Once a prompt works well, save it. Most businesses repeat the same ten or twenty writing tasks every week, so a small library of tested prompts saves time for you and anyone on your team.",
+      },
+      { p: "A simple way to start:" },
+      {
+        ol: [
+          "List the writing tasks you do most often: quote replies, review requests, invoice reminders, social captions, job descriptions.",
+          "Write one prompt for each using the five parts above.",
+          "Put square-bracket placeholders where details change, like [customer name] or [service].",
+          "Store them in a shared document or note your team can reach.",
+          "Update a template whenever you find yourself making the same edit to its output.",
+        ],
+      },
+      {
+        p: "Some CRMs and email platforms now have AI features built in, and many let you save instructions or templates. If yours does, the same framework applies; you are just writing the brief in a different box.",
+      },
+      { h2: "A quick prompt checklist" },
+      {
+        ul: [
+          "Did I say who the AI should act as?",
+          "Is the task one clear sentence?",
+          "Did I include the facts and rules it can't know?",
+          "Did I show an example or describe the tone?",
+          "Did I say how long and in what format?",
+          "Have I removed sensitive customer data?",
+          "Will I check the result before using it?",
+        ],
+      },
+      {
+        p: "If you'd like help putting AI tools to work in your business, whether that's prompt templates for your team, AI features inside your CRM, or automations that connect your website to your follow-up, get in touch and we can talk through what would actually save you time.",
+      },
+    ],
+  },
+  {
     slug: "landing-pages-vs-homepages-when-you-need-a-separate-page",
     title: "Landing pages vs homepages: when you need a separate page",
     excerpt:
