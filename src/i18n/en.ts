@@ -164,6 +164,8 @@ export const en = {
         includes,
       })),
     },
+    strip: { label: "Recent client websites", prev: "Previous", next: "Next" },
+    journey: "Visitor to client",
     automation: {
       eyebrow: "CRM & automation",
       title: "Real business problems,",

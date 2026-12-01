@@ -30,6 +30,7 @@ import {
 import { NotesWall } from "@/components/site/notes";
 import { LeadFlowDemo } from "@/components/site/leadflow";
 import { AutomationCard } from "@/components/site/automation";
+import { JourneyRail, WorkStrip } from "@/components/site/journey";
 import { automationCases } from "@/lib/automations";
 import { AutoVideo, WordRise } from "@/components/site/effects";
 import { BookCallButton, EmailButton } from "@/components/site/contact-actions";
@@ -40,7 +41,6 @@ import {
   projects,
   services,
   siteStats,
-  toolGroups,
 } from "@/lib/projects";
 import { publishedPosts } from "@/lib/posts";
 import { fmt, useLocale, useT } from "@/i18n";
@@ -66,8 +66,9 @@ export function HomePage() {
 
   return (
     <>
+      <JourneyRail />
       {/* Hero */}
-      <section className="relative overflow-hidden">
+      <section id="top" className="relative overflow-hidden">
         <div className="container-x relative pt-24 md:pt-28">
           <p className="animate-rise font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground">
             {h.welcome} <span className="text-brand-ink">onjoko.os</span>
@@ -137,7 +138,8 @@ export function HomePage() {
             </div>
           </div>
         </div>
-        <div className="relative pb-10 pt-8">
+        <WorkStrip projects={projects} />
+        <div className="relative pb-10 pt-6">
           <ServiceMarquee items={h.heroServices} />
         </div>
       </section>
@@ -188,29 +190,16 @@ export function HomePage() {
                 <Globe2 className="h-3.5 w-3.5" /> {h.about.remote}
               </li>
             </ul>
-            <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
+            <p className="mt-9 flex flex-wrap items-baseline gap-x-7 gap-y-3 border-t border-border pt-6 text-sm text-muted-foreground">
               {stats.map(([n, l]) => (
-                <div key={l} className="bg-card p-5">
-                  <dt className="sr-only">{l}</dt>
-                  <dd className="text-3xl font-bold tracking-tight text-brand-ink">
+                <span key={l} className="inline-flex items-baseline gap-1.5">
+                  <strong className="text-xl font-bold tracking-tight text-foreground">
                     {n === siteStats.since ? n : <CountUp value={n} />}
-                  </dd>
-                  <dd className="mt-1 text-xs leading-snug text-muted-foreground">{l}</dd>
-                </div>
+                  </strong>
+                  {l}
+                </span>
               ))}
-            </dl>
-            <div className="mt-8">
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-                {h.about.platforms}
-              </p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {(toolGroups[0]?.items ?? []).map((p) => (
-                  <li key={p} className="chip bg-card">
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            </div>
+            </p>
           </Reveal>
         </div>
       </section>
@@ -288,7 +277,10 @@ export function HomePage() {
       </section>
 
       {/* Speed to lead demo */}
-      <section className="border-y border-border bg-surface/60 py-24 md:py-32">
+      <section
+        id="lead-demo"
+        className="scroll-mt-24 border-y border-border bg-surface/60 py-24 md:py-32"
+      >
         <div className="container-x">
           <SectionHead
             eyebrow={h.lead.eyebrow}

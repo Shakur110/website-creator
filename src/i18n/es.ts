@@ -251,6 +251,8 @@ export const es: Dict = {
         },
       ],
     },
+    strip: { label: "Sitios recientes de clientes", prev: "Anterior", next: "Siguiente" },
+    journey: "De visitante a cliente",
     automation: {
       eyebrow: "CRM y automatización",
       title: "Problemas reales de negocio,",
